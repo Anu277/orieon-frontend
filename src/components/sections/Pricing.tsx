@@ -10,11 +10,22 @@ const DEFAULT_FREE = ['Import any video format', 'Playlist management', 'Full vi
 const DEFAULT_PRO = ['AI Transcription (100+ languages)', 'AI Translation (21 languages)', 'Orin AI Search & Chat', 'Video Summarization', 'GPU-accelerated processing', 'Performance benchmark', 'Priority support']
 
 interface GeoPricing {
-  currency: string; monthly_display: string; yearly_display: string
+  currency: string; monthly: number; yearly: number
+  monthly_display: string; yearly_display: string
   yearly_strike_display: string; yearly_savings_display: string
   monthly_name: string; yearly_name: string; features: string
   free_features: string; provider: string; is_vpn?: boolean
   free_trial_days?: number; payment_mode?: string
+}
+
+/** % saved by paying yearly vs. 12x monthly, computed from the same raw
+ *  amounts the backend uses for yearly_strike_display, so it can't drift
+ *  out of sync with the displayed currency savings. */
+function yearlyDiscountPercent(monthly?: number, yearly?: number): number | null {
+  if (!monthly || !yearly) return null
+  const face = monthly * 12
+  if (face <= 0) return null
+  return Math.round((face - yearly) / face * 100)
 }
 
 function parse(s: string, fallback: string[]): string[] {
@@ -234,12 +245,21 @@ export default function Pricing() {
             <div className="mt-6 mb-1">
               {geo?.yearly_display ? (
                 <>
-                  {geo.yearly_strike_display && (
-                    <span className="text-[13px] text-slate-400 line-through mr-2">{geo.yearly_strike_display}</span>
-                  )}
-                  {geo.yearly_savings_display && (
-                    <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-semibold text-accent">Save {geo.yearly_savings_display}</span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                    {geo.yearly_strike_display && (
+                      <span className="text-[13px] text-slate-400 line-through">{geo.yearly_strike_display}</span>
+                    )}
+                    {(() => {
+                      const pct = yearlyDiscountPercent(geo.monthly, geo.yearly)
+                      return pct !== null && pct > 0 ? (
+                        <span className="inline-block rounded-full bg-accent px-2.5 py-1 text-[13px] font-extrabold text-white shadow-sm shadow-accent/30">
+                          Save {pct}%
+                        </span>
+                      ) : geo.yearly_savings_display ? (
+                        <span className="inline-block rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-semibold text-accent">Save {geo.yearly_savings_display}</span>
+                      ) : null
+                    })()}
+                  </div>
                   <div className="mt-1">
                     <span className="text-4xl font-extrabold text-slate-900">{geo.yearly_display}</span>
                     <span className="ml-2 text-[13px] text-slate-400">/ year</span>

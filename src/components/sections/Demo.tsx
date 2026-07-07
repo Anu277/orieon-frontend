@@ -41,7 +41,7 @@ export default function Demo() {
               className="inline-flex items-center gap-2.5 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-accent shadow-lg transition-all hover:bg-slate-50 hover:shadow-xl"
             >
               <Download className="h-4 w-4" />
-              Download (Coming Soon)
+              Download
             </button>
             <button
               onClick={() => navigate('/downloads')}

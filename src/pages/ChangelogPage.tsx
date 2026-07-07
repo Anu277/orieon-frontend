@@ -65,7 +65,7 @@ const releases = [
 
 export default function ChangelogPage() {
   return (
-    <div className="bg-white py-16">
+    <div className="py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
 
         {/* Header */}

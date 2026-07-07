@@ -92,7 +92,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-accent-600 hover:shadow-lg hover:shadow-accent/20"
           >
             <Download className="h-4 w-4" />
-            Download (Coming Soon)
+            Download
           </button>
           <button
             onClick={() => document.querySelector('#how-it-works')?.scrollIntoView({ behavior: 'smooth' })}

@@ -2,10 +2,14 @@
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service" date="Last updated: May 2026">
+    <LegalLayout title="Terms of Service" date="Last updated: July 2026">
+
+      <Section title="Seller identity">
+        <p>Orieon is operated by Anurag, an individual based in India (not yet a registered company). For any queries regarding this service, contact <a href="mailto:hello@orieon.in" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">hello@orieon.in</a>.</p>
+      </Section>
 
       <Section title="Acceptance">
-        <p>By creating an account or using Orieon, you agree to these terms. If you do not agree, do not use the software.</p>
+        <p>By checking "I agree to the Terms of Service and Privacy Policy" and creating an account, you agree to these terms. If you do not agree, do not use the software. Accounts can only be created from within the Orieon desktop app, we record the date, time, and version of these terms you accepted.</p>
       </Section>
 
       <Section title="Account">
@@ -60,6 +64,14 @@ export default function TermsPage() {
 
       <Section title="Limitation of liability">
         <p>To the maximum extent permitted by applicable law, Orieon and its creators shall not be liable for any indirect, incidental, special, or consequential damages arising from the use of the software.</p>
+      </Section>
+
+      <Section title="Governing law & jurisdiction">
+        <p>These terms are governed by the laws of India. Any disputes arising from these terms or your use of Orieon are subject to the exclusive jurisdiction of the courts at Huzurabad, Telangana.</p>
+      </Section>
+
+      <Section title="Grievance Officer">
+        <p>For complaints or grievances regarding these terms, contact our Grievance Officer, Anurag, at <a href="mailto:hello@orieon.in" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">hello@orieon.in</a>. See our <a href="/privacy" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">Privacy Policy</a> for details on data-related grievances.</p>
       </Section>
 
       <Section title="Changes">

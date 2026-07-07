@@ -2,10 +2,18 @@
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy Policy" date="Last updated: May 2026">
+    <LegalLayout title="Privacy Policy" date="Last updated: July 2026">
 
       <Section title="Overview">
-        <p>Orieon is a desktop video player with AI-powered transcription, translation, and search. All AI processing runs locally on your machine, no video, audio, or subtitle content is ever sent to any server. This policy explains what data we do collect, why, and how we protect it.</p>
+        <p>Orieon is a desktop video player with AI-powered transcription, translation, and search. All AI processing runs locally on your machine, no video, audio, or subtitle content is ever sent to any server. This policy explains what data we do collect, why, and how we protect it, and describes your rights under India's Digital Personal Data Protection Act, 2023 (DPDPA) and the Information Technology Act, 2000.</p>
+      </Section>
+
+      <Section title="Who we are">
+        <p>Orieon is operated by an individual developer based in India (not yet a registered company). For the purposes of data protection law, this individual is the "Data Fiduciary" responsible for your personal data.</p>
+      </Section>
+
+      <Section title="Consent">
+        <p>By checking "I agree to the Terms of Service and Privacy Policy" during account creation in the Orieon desktop app, you give specific, informed consent to the collection and processing of your personal data as described in this policy. We record the date, time, and policy version you consented to. You may withdraw consent at any time by requesting account deletion (see "Your rights" below), though withdrawing consent will end your ability to use account-based features.</p>
       </Section>
 
       <Section title="What stays on your device">
@@ -52,20 +60,46 @@ export default function PrivacyPage() {
         </ul>
       </Section>
 
+      <Section title="Cross-border data transfer">
+        <p>Some of our service providers store or process data outside India: Neon (database hosting) and Cloudflare (CDN and file storage) may store data on servers located outside India depending on their infrastructure. Razorpay processes India payments domestically; Paddle, our international Merchant of Record, processes payments outside India as required to fulfil international orders. We only share the minimum data necessary with these providers to operate the service described in this policy.</p>
+      </Section>
+
       <Section title="Data retention">
-        <p>Account and device data is retained while your account is active. Security alerts are kept for 90 days then purged. Support messages and issue reports are purged after 60 days. Benchmark data is retained indefinitely to avoid re-running tests on reinstall. Payment records are retained indefinitely for legal and tax compliance.</p>
+        <p>Account and device data is retained while your account is active. Security alerts are kept for 90 days then purged. Support messages and issue reports are purged after 60 days. Benchmark data is retained indefinitely to avoid re-running tests on reinstall. Payment records are retained for as long as required under applicable Indian tax and financial record-keeping law, even after account deletion, but are anonymised where the law permits.</p>
       </Section>
 
       <Section title="Your rights">
-        <p>You can request deletion of your account and all associated data at any time by emailing us. On deletion, your account, devices, licenses, benchmark data, and any attached files are permanently removed. Payment records are retained for legal compliance but anonymised. To remove local data, uninstall Orieon and delete the <code className="text-[#FF4D00]/80 bg-white/[0.05] px-1.5 py-0.5 rounded text-[13px]">%APPDATA%\Orieon</code> folder.</p>
+        <p>Under the DPDPA, you have the right to:</p>
+        <ul className="list-disc list-inside space-y-1 mt-2">
+          <li><strong className="text-slate-600">Access</strong> a summary of the personal data we hold about you</li>
+          <li><strong className="text-slate-600">Correction</strong> of inaccurate or incomplete personal data</li>
+          <li><strong className="text-slate-600">Erasure</strong> of your personal data once it is no longer needed for the purpose it was collected</li>
+          <li><strong className="text-slate-600">Withdraw consent</strong> at any time, without affecting the lawfulness of processing before withdrawal</li>
+          <li><strong className="text-slate-600">Grievance redressal</strong> through our Grievance Officer (see below) before approaching the Data Protection Board of India</li>
+          <li><strong className="text-slate-600">Nominate</strong> another individual to exercise these rights on your behalf in the event of your death or incapacity</li>
+        </ul>
+        <p className="mt-3">To exercise any of these rights, or to request deletion of your account and all associated data, email us. On deletion, your account, devices, licenses, benchmark data, and any attached files are permanently removed. Payment records are retained only as required by law, and anonymised where possible. To remove local data, uninstall Orieon and delete the <code className="text-[#FF4D00]/80 bg-white/[0.05] px-1.5 py-0.5 rounded text-[13px]">%APPDATA%\Orieon</code> folder.</p>
+      </Section>
+
+      <Section title="Grievance Officer">
+        <p>In accordance with the Information Technology Act, 2000 and the DPDPA, the Grievance Officer for Orieon is:</p>
+        <p className="mt-2">
+          <strong className="text-slate-600">Name:</strong> Anurag<br />
+          <strong className="text-slate-600">Email:</strong> <a href="mailto:hello@orieon.in" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">hello@orieon.in</a>
+        </p>
+        <p className="mt-3">We aim to acknowledge grievances within 48 hours and resolve them within 30 days, in line with statutory timelines.</p>
       </Section>
 
       <Section title="Children">
-        <p>Orieon is not intended for users under 13 years of age. We do not knowingly collect data from children.</p>
+        <p>Orieon is not intended for users under 18 years of age, in line with the DPDPA's definition of a child. We do not knowingly collect data from children. We do not currently collect date of birth or otherwise verify age at signup, by creating an account you are representing that you are 18 or older. If we become aware that an account belongs to someone under 18, that account and its data will be deleted.</p>
+      </Section>
+
+      <Section title="Governing law">
+        <p>This policy is governed by the laws of India. Any disputes relating to this policy are subject to the exclusive jurisdiction of the courts at Huzurabad, Telangana.</p>
       </Section>
 
       <Section title="Changes">
-        <p>We may update this policy as features evolve. Significant changes will be communicated via in-app notification.</p>
+        <p>We may update this policy as features evolve. Significant changes will be communicated via in-app notification, and the "Last updated" date at the top of this page will change. Where a change materially affects how we use your data, we will ask for fresh consent where required by law.</p>
       </Section>
 
       <Section title="Contact">

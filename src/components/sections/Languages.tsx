@@ -49,9 +49,9 @@ export default function Languages() {
           transition={{ duration: 0.4, delay: 0.1 }}
         >
           {[
-            { value: '99+', label: 'Transcription languages' },
+            { value: '99', label: 'Transcription languages' },
             { value: '21', label: 'Translation targets' },
-            { value: '100%', label: 'Offline processing' },
+            { value: '100%', label: 'On-device AI processing' },
           ].map(s => (
             <div key={s.label} className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50 px-8 py-5 text-center shadow-sm">
               <span className="text-3xl font-bold text-slate-900">{s.value}</span>
@@ -62,7 +62,7 @@ export default function Languages() {
 
         {/* Transcription pills */}
         <div className="mt-12">
-          <p className="mb-4 text-center section-label">Transcription: 99+ languages (sample)</p>
+          <p className="mb-4 text-center section-label">Transcription: 99 languages (sample)</p>
           <motion.div
             className="flex flex-wrap justify-center gap-2"
             initial={{ opacity: 0 }}

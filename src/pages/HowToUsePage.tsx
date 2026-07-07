@@ -114,7 +114,7 @@ export default function HowToUsePage() {
   }
 
   return (
-    <div className="relative z-10 min-h-screen bg-white pt-24 pb-32">
+    <div className="relative z-10 min-h-screen pt-24 pb-32">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* Header */}
@@ -173,7 +173,7 @@ export default function HowToUsePage() {
               <p>Orieon runs locally on your machine. No cloud, no subscription required to get started.</p>
               <div className="space-y-4 mt-6">
                 <Step number={1} title="Download the installer">
-                  Click the <span className="text-[#FF4D00]">Download for Windows</span> button on the downloads page. The installer is a <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sm text-[#FF4D00]/80">setup.exe</code> file (~50 MB).
+                  Click a download button on the <a href="/downloads" className="text-[#FF4D00] underline underline-offset-2">downloads page</a> — choose Vulkan (~154 MB, works on any GPU) or CUDA (~940 MB, NVIDIA GPUs only). The installer is a <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sm text-[#FF4D00]/80">setup.exe</code> file.
                 </Step>
                 <Step number={2} title="Run the installer">
                   Double-click the downloaded file. Windows may show a SmartScreen prompt. Click <strong className="text-slate-900">More info then Run anyway</strong>. We're working on code signing.

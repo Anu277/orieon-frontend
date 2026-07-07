@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import BuildingBanner from './components/BuildingBanner'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import LegalNoticePopup from './components/LegalNoticePopup'
@@ -41,7 +40,7 @@ function Layout() {
   return (
     <>
       <LegalNoticePopup />
-      <div className="flex min-h-screen flex-col">
+      <div className="relative flex min-h-screen flex-col" style={{ backgroundColor: 'rgba(255, 244, 240, 0.25)' }}>
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -71,7 +70,6 @@ function Layout() {
 export default function App() {
   return (
     <BrowserRouter>
-      <BuildingBanner />
       <ScrollToTop />
       <Layout />
     </BrowserRouter>

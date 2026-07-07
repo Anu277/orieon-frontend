@@ -44,7 +44,7 @@ const cards: Array<{
   note: string
   span?: 'wide'
 }> = [
-  { icon: PenTool, title: 'Auto Transcription', description: 'Drop in a video and subtitles appear in seconds with Whisper AI running entirely on your own hardware. Supports 99+ languages out of the box.', note: 'Local-first pipeline', span: 'wide' },
+  { icon: PenTool, title: 'Auto Transcription', description: 'Drop in a video and subtitles appear in seconds with Whisper AI running entirely on your own hardware. Supports 99 languages out of the box.', note: 'Local-first pipeline', span: 'wide' },
   { icon: MessageSquare, title: 'AI Search & Q&A', description: 'Ask questions naturally and jump straight to the exact moment that answers them.', note: 'Answers with timestamps' },
   { icon: Globe, title: 'Multilingual', description: 'Transcribe in 99 languages and translate into 21 without sending your media to the cloud.', note: '99 + 21 languages' },
   { icon: Lock, title: 'Offline & Private', description: 'Everything important stays on-device. Your videos and transcripts remain yours, always.', note: 'No cloud handoff' },

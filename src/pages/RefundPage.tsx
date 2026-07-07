@@ -2,7 +2,11 @@
 
 export default function RefundPage() {
   return (
-    <LegalLayout title="Refund Policy" date="Last updated: May 2026">
+    <LegalLayout title="Refund Policy" date="Last updated: July 2026">
+
+      <Section title="Seller identity">
+        <p>Orieon is sold by Anurag, an individual based in India (not yet a registered company). Contact for billing and refund queries: <a href="mailto:hello@orieon.in" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">hello@orieon.in</a>.</p>
+      </Section>
 
       <Section title="Overview">
         <p>Orieon is a digital software product. Due to the nature of digital goods, all sales are generally final. However, we handle refund requests fairly and on a case-by-case basis. Where a free trial is available, we strongly encourage you to use it before subscribing, if you tried the product during a trial period, refund eligibility is more limited.</p>
@@ -14,15 +18,15 @@ export default function RefundPage() {
           <li>You were charged but did not receive access to your subscription</li>
           <li>You experienced a critical technical issue that we were unable to resolve within a reasonable time</li>
           <li>You were charged more than once for the same subscription period (duplicate charge)</li>
-          <li>You request a refund within 7 days of your first purchase and have not used Pro features after the trial ended</li>
+          <li>You request a refund within 7 days of your first purchase</li>
+          <li>The account holder was under 18 years of age at the time of purchase. Under Indian law a minor cannot enter into a binding contract, so any payment made by a minor is refunded in full regardless of usage or how much time has passed, once we are able to verify the account holder's age</li>
         </ul>
       </Section>
 
       <Section title="Non-refundable situations">
         <p>Refunds will not be issued if:</p>
         <ul className="list-disc list-inside space-y-1 mt-2">
-          <li>You used Pro features during a free trial before subscribing and then changed your mind</li>
-          <li>You changed your mind after actively using the product post-purchase</li>
+          <li>You changed your mind more than 7 days after purchase</li>
           <li>Your device does not meet the minimum system requirements (check the <a href="/downloads#requirements" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">requirements page</a> before purchasing)</li>
           <li>Your account was suspended due to a violation of our Terms of Service</li>
           <li>More than 30 days have passed since the purchase date</li>
@@ -38,13 +42,17 @@ export default function RefundPage() {
         <ul className="list-disc list-inside space-y-1 mt-2">
           <li>Your registered email address</li>
           <li>Your payment transaction ID or order number</li>
-          <li>A brief description of the reason for your request</li>
+          <li>A clear description of the reason for your request</li>
         </ul>
-        <p className="mt-3">We aim to respond to all refund requests within 3 business days.</p>
+        <p className="mt-3">Meeting the eligibility criteria above does not guarantee an automatic refund. Every request is reviewed individually based on the reason provided, and we may ask follow-up questions before making a decision. We aim to respond to all refund requests within 3 business days, though a final decision may take longer if we need more information from you.</p>
       </Section>
 
       <Section title="Processing">
         <p>Approved refunds are processed back to the original payment method. Processing time depends on your bank or payment provider and typically takes 5–10 business days to appear on your statement.</p>
+      </Section>
+
+      <Section title="Governing law & jurisdiction">
+        <p>This policy is governed by the laws of India, including the Consumer Protection Act, 2019 and Consumer Protection (E-Commerce) Rules, 2020. Any disputes are subject to the exclusive jurisdiction of the courts at Huzurabad, Telangana.</p>
       </Section>
 
       <Section title="Contact">

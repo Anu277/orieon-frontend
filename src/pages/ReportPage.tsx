@@ -97,7 +97,7 @@ export default function ReportPage() {
   const inputCls = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-900 placeholder:text-slate-400 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-colors'
 
   return (
-    <div className="bg-white py-16">
+    <div className="py-16">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
 
         <motion.div className="mb-10 text-center" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>

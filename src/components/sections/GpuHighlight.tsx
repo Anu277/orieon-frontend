@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Cpu, HelpCircle } from 'lucide-react'
+import { Cpu } from 'lucide-react'
 
 export default function GpuHighlight() {
   return (
@@ -52,9 +52,8 @@ export default function GpuHighlight() {
             </p>
 
             <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#76b900]/10 border border-[#76b900]/20 px-4 py-3">
-              <span className="text-2xl font-extrabold tracking-tight text-[#4a7800]">0.08-0.20×</span>
-              <span className="text-[11px] text-slate-500">RTF on RTX 3060+</span>
-              <HelpCircle className="ml-auto h-4 w-4 text-slate-400 flex-shrink-0" />
+              <span className="text-2xl font-extrabold tracking-tight text-[#4a7800]">5-12.5×</span>
+              <span className="text-[11px] text-slate-500">faster than realtime on RTX 3060+</span>
             </div>
 
             <ul className="mt-5 space-y-2">
@@ -87,9 +86,8 @@ export default function GpuHighlight() {
             </p>
 
             <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#ed1c24]/10 border border-[#ed1c24]/20 px-4 py-3">
-              <span className="text-2xl font-extrabold tracking-tight text-[#c01018]">0.25-0.50×</span>
-              <span className="text-[11px] text-slate-500">RTF on RX 580+</span>
-              <HelpCircle className="ml-auto h-4 w-4 text-slate-400 flex-shrink-0" />
+              <span className="text-2xl font-extrabold tracking-tight text-[#c01018]">2-4×</span>
+              <span className="text-[11px] text-slate-500">faster than realtime on RX 580+</span>
             </div>
 
             <ul className="mt-5 space-y-2">

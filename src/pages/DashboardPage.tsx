@@ -164,12 +164,24 @@ function RemovalModal({ device, onClose, onDone }: { device: Device; onClose: ()
 
 // ── Login ──────────────────────────────────────────────────────────────────────
 
+const SIGNUP_NOTICE_DISMISSED_KEY = 'orieon_signup_notice_dismissed'
+
 function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => void }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPw, setShowPw] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [showSignupNotice, setShowSignupNotice] = useState(
+    () => localStorage.getItem(SIGNUP_NOTICE_DISMISSED_KEY) !== '1'
+  )
+  const [dontRemind, setDontRemind] = useState(false)
+
+  const dismissSignupNotice = () => {
+    if (dontRemind) localStorage.setItem(SIGNUP_NOTICE_DISMISSED_KEY, '1')
+    setShowSignupNotice(false)
+  }
+
   const highlights = [
     { Icon: Mail, title: 'AI Translate', sub: 'Instantly translate subtitles into 100+ languages.' },
     { Icon: FileText, title: 'AI Transcribe', sub: 'Accurate transcripts with speaker detection.' },
@@ -195,7 +207,59 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
   return (
     <div className="min-h-screen flex flex-col md:flex-row items-center justify-center relative overflow-hidden gap-8 md:gap-16 px-4 py-16 md:py-0" style={{ background: '#ffffff' }}>
 
-      {/* ── Full-screen background image ── */}
+      {/* Signup notice popup */}
+      <AnimatePresence>
+        {showSignupNotice && (
+          <motion.div
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
+            onClick={dismissSignupNotice}
+          >
+            <motion.div
+              className="relative w-full max-w-[420px] rounded-[20px] sm:rounded-[24px] p-5 sm:p-6"
+              style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 20px 60px rgba(0,0,0,0.18)' }}
+              initial={{ opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }} transition={{ duration: 0.25 }}
+              onClick={e => e.stopPropagation()}
+            >
+              <button onClick={dismissSignupNotice} className="absolute top-4 right-4 transition-colors" style={{ color: '#cbd5e1' }}>
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
+                style={{ background: 'linear-gradient(180deg, rgba(255,106,32,0.20), rgba(255,77,0,0.08))', border: '1px solid rgba(255,122,26,0.24)' }}>
+                <Info className="h-5 w-5 text-[#FF6A20]" />
+              </div>
+
+              <h2 className="text-[16px] sm:text-[18px] font-bold mb-2 pr-6" style={{ color: '#0f172a' }}>Already have an account? Sign in below.</h2>
+              <p className="text-[12px] sm:text-[13px] leading-6 mb-5" style={{ color: '#64748b' }}>
+                New accounts can only be created from inside the <strong style={{ color: '#1e293b' }}>Orieon desktop app</strong>, not on this website. If you already have an account, just use the same email and password here to sign in.
+              </p>
+
+              <button
+                onClick={dismissSignupNotice}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-[14px] text-white transition-all mb-4"
+                style={{ background: 'linear-gradient(90deg, #FF5A1F 0%, #FF2D78 100%)' }}
+              >
+                Got it
+              </button>
+
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={dontRemind}
+                  onChange={e => setDontRemind(e.target.checked)}
+                  className="h-4 w-4 rounded"
+                  style={{ accentColor: '#FF6A20' }}
+                />
+                <span className="text-[12px]" style={{ color: '#94a3b8' }}>Don't remind me again</span>
+              </label>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Full-screen background image */}
       <img src="/dashboard-bg.webp" alt="" aria-hidden
         className="absolute inset-0 w-full h-full pointer-events-none"
         style={{ objectFit: 'cover', objectPosition: 'center', zIndex: 0 }} />
@@ -213,7 +277,7 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
 
       {/* ── Logo — above both panels, centered, no border ── */}
       <div className="absolute top-6 inset-x-0 z-50 flex items-center justify-center gap-2.5">
-        <img src="/orieon-logo.png" alt="Orieon" className="h-9 w-auto"
+        <img src="/orieon-logo-black-200.png" alt="Orieon" className="h-9 w-auto"
           onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
         <span className="font-bold text-[26px] tracking-tight" style={{ color: '#0f172a' }}>Orieon</span>
       </div>
@@ -339,7 +403,7 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
                 <p className="text-[12px] mb-1" style={{ color: '#64748b' }}>
                   Same credentials as the Orieon desktop app
                 </p>
-                <p className="text-[11px]" style={{ color: '#cbd5e1' }}>
+                <p className="text-[11px]" style={{ color: '#94a3b8' }}>
                   New accounts are created through the{' '}
                   <a href="/downloads" className="font-semibold transition-colors" style={{ color: '#FF6A20' }}>
                     desktop app

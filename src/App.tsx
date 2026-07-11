@@ -18,6 +18,7 @@ import DashboardPage from './pages/DashboardPage'
 import HowToUsePage from './pages/HowToUsePage'
 import NotFoundPage from './pages/NotFoundPage'
 import PaymentSuccessPage from './pages/PaymentSuccessPage'
+import CheckoutPage from './pages/CheckoutPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -29,10 +30,11 @@ function ScrollToTop() {
 function Layout() {
   const { pathname } = useLocation()
 
-  if (pathname === '/dashboard') {
+  if (pathname === '/dashboard' || pathname === '/checkout') {
     return (
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
       </Routes>
     )
   }

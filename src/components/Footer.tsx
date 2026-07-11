@@ -26,17 +26,20 @@ const links = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50">
+    <footer
+      className="bg-black bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: "url('/footer-bg.webp')" }}
+    >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
 
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2.5">
-              <img src="/orieon-logo-black-200.png" alt="Orieon" className="h-10 w-auto" />
-              <span className="text-[15px] font-bold text-slate-900">Orieon</span>
+              <img src="/orieon-logo-black-200.png" alt="Orieon" className="h-10 w-auto invert" />
+              <span className="text-[15px] font-bold text-white">Orieon</span>
             </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
               The world's first offline AI video player. Your videos, your device, your privacy.
             </p>
             <p className="mt-4 text-xs text-slate-400">
@@ -53,7 +56,7 @@ export default function Footer() {
                   <li key={item.label}>
                     <Link
                       to={item.href}
-                      className="text-sm text-slate-600 transition-colors hover:text-accent"
+                      className="text-sm text-slate-300 transition-colors hover:text-accent"
                     >
                       {item.label}
                     </Link>
@@ -64,7 +67,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-xs text-slate-400">
             Built with privacy first. No telemetry. No cloud. No compromise.
           </p>

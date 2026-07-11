@@ -107,7 +107,7 @@ export default function GetOrieon() {
                 className="liquid-btn inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-lg hover:shadow-accent/25 transition-shadow"
               >
                 <Download className="h-4 w-4 shrink-0" />
-                <span>Download .exe (Vulkan)</span>
+                <span>Download .exe (Vulkan, 154 MB)</span>
               </button>
               <button
                 type="button"
@@ -115,7 +115,7 @@ export default function GetOrieon() {
                 className="liquid-btn inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-lg hover:shadow-accent/25 transition-shadow"
               >
                 <Download className="h-4 w-4 shrink-0" />
-                <span>Download .exe (CUDA)</span>
+                <span>Download .exe (CUDA, 940 MB)</span>
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-4">

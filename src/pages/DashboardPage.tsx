@@ -438,7 +438,7 @@ function Sidebar({ tab, setTab, name, tier, onLogout, unreadNotifs }: { tab: Tab
 
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-5 pt-6 pb-5 shrink-0">
-        <img src="/orieon-logo.png" alt="Orieon" className="h-8 w-auto" style={{ mixBlendMode: 'screen' }} onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
+        <img src="/orieon-logo-black-200.png" alt="Orieon" className="h-8 w-auto" onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
         <span className="font-bold text-[17px] tracking-tight text-slate-800">Orieon</span>
       </div>
 

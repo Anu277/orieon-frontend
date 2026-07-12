@@ -26,6 +26,33 @@ function ScrollToTop() {
   return null
 }
 
+const PAGE_TITLES: Record<string, string> = {
+  '/': 'Orieon - Offline AI Video Player',
+  '/downloads': 'Download - Orieon',
+  '/contact': 'Contact Us - Orieon',
+  '/privacy': 'Privacy Policy - Orieon',
+  '/terms': 'Terms of Service - Orieon',
+  '/refund': 'Refund Policy - Orieon',
+  '/eula': 'EULA - Orieon',
+  '/license': 'Licenses - Orieon',
+  '/help': 'Help Center - Orieon',
+  '/support': 'Help Center - Orieon',
+  '/report': 'Report an Issue - Orieon',
+  '/changelog': 'Changelog - Orieon',
+  '/how-to-use': 'How to Use - Orieon',
+  '/payment-success': 'Payment Successful - Orieon',
+  '/dashboard': 'Dashboard - Orieon',
+  '/checkout': 'Checkout - Orieon',
+}
+
+function PageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    document.title = PAGE_TITLES[pathname] || 'Orieon'
+  }, [pathname])
+  return null
+}
+
 // Pages that render fullscreen without the site navbar/footer
 function Layout() {
   const { pathname } = useLocation()
@@ -73,6 +100,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <PageTitle />
       <Layout />
     </BrowserRouter>
   )

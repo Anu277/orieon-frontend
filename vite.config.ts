@@ -9,6 +9,7 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'https://api.orieon.in',
+        // target: 'http://localhost:8027',
         changeOrigin: true,
         secure: true,
       },

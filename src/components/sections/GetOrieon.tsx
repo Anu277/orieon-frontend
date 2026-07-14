@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Download, Bell, Monitor, Keyboard, HardDrive, Zap, Cpu, Clock, BookOpen, Terminal } from 'lucide-react'
+import { Download, Bell, Monitor, Keyboard, HardDrive, Zap, Cpu, Clock, BookOpen, Terminal, HelpCircle } from 'lucide-react'
 import NotifyModal from '../NotifyModal'
 import DownloadRulesModal from '../DownloadRulesModal'
 
@@ -75,36 +75,11 @@ export default function GetOrieon() {
               GPU-accelerated with NVIDIA CUDA on Windows 10 &amp; 11. Automatic CPU fallback on all machines.
             </p>
 
-            <style>{`
-              @keyframes liquidBlob {
-                0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: translate(-10%, 10%) rotate(0deg); }
-                33% { border-radius: 63% 37% 41% 59% / 55% 45% 55% 45%; transform: translate(-5%, -5%) rotate(8deg); }
-                66% { border-radius: 37% 63% 55% 45% / 63% 37% 63% 37%; transform: translate(5%, 5%) rotate(-6deg); }
-              }
-              .liquid-btn {
-                position: relative;
-                overflow: hidden;
-                isolation: isolate;
-                background: #FF4D00;
-              }
-              .liquid-btn::before {
-                content: '';
-                position: absolute;
-                inset: -40%;
-                background: #FF6A2A;
-                animation: liquidBlob 6s ease-in-out infinite;
-                z-index: 0;
-              }
-              .liquid-btn > * {
-                position: relative;
-                z-index: 1;
-              }
-            `}</style>
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mb-3">
               <button
                 type="button"
                 onClick={() => setPendingDownload(VULKAN_URL)}
-                className="liquid-btn inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-lg hover:shadow-accent/25 transition-shadow"
+                className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white bg-zinc-900 shadow-sm hover:bg-zinc-800 hover:shadow-lg transition"
               >
                 <Download className="h-4 w-4 shrink-0" />
                 <span>Download .exe (Vulkan, 154 MB)</span>
@@ -112,7 +87,7 @@ export default function GetOrieon() {
               <button
                 type="button"
                 onClick={() => setPendingDownload(CUDA_URL)}
-                className="liquid-btn inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow-lg hover:shadow-accent/25 transition-shadow"
+                className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white bg-zinc-900 shadow-sm hover:bg-zinc-800 hover:shadow-lg transition"
               >
                 <Download className="h-4 w-4 shrink-0" />
                 <span>Download .exe (CUDA, 940 MB)</span>
@@ -120,11 +95,18 @@ export default function GetOrieon() {
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-1.5 text-xs text-slate-400">
-                <Clock className="h-3.5 w-3.5" /> ~1 min install
+                <Clock className="h-3.5 w-3.5" /> ~5 min install and 13 min setup
               </span>
               <a href="/how-to-use" className="flex items-center gap-1.5 text-xs font-medium text-accent underline underline-offset-2 hover:text-accent-600">
                 <BookOpen className="h-3.5 w-3.5" /> How to use it
               </a>
+              <button
+                type="button"
+                onClick={() => document.getElementById('which-download')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                className="flex items-center gap-1.5 text-xs font-medium text-accent underline underline-offset-2 hover:text-accent-600"
+              >
+                <HelpCircle className="h-3.5 w-3.5" /> What to choose?
+              </button>
             </div>
           </div>
 
@@ -172,7 +154,7 @@ export default function GetOrieon() {
         </div>
 
         {/* Not sure which one? */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 mb-10">
+        <div id="which-download" className="rounded-xl border border-slate-200 bg-white p-5 mb-10 scroll-mt-24">
           <p className="text-sm font-semibold text-slate-700 mb-3">Not sure which one to download?</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
             <ul className="space-y-2 text-xs text-slate-500 leading-relaxed">

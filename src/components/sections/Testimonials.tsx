@@ -95,10 +95,10 @@ export default function Testimonials() {
           <p className="mt-3 text-[15px] text-slate-500">Real reviews from real Orieon users.</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="flex flex-wrap justify-center gap-5">
           {loading
-            ? [...Array(3)].map((_, i) => <SkeletonCard key={i} />)
-            : reviews.map((r, i) => <ReviewCard key={r.id} r={r} delay={i * 0.08} />)
+            ? [...Array(3)].map((_, i) => <div key={i} className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"><SkeletonCard /></div>)
+            : reviews.map((r, i) => <div key={r.id} className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"><ReviewCard r={r} delay={i * 0.08} /></div>)
           }
         </div>
 

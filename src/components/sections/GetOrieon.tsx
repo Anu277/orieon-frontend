@@ -160,12 +160,14 @@ export default function GetOrieon() {
             <ul className="space-y-2 text-xs text-slate-500 leading-relaxed">
               <li>
                 <strong className="text-slate-700">Choose Vulkan</strong> if you're not sure what graphics
-                card you have, or if your laptop has AMD or Intel graphics. It works on every GPU and is
-                the safe default for almost everyone.
+                card you have, if your laptop has AMD or Intel graphics, or if it has no dedicated GPU at
+                all. It works on every machine, including CPU-only, and is the safe default for almost
+                everyone.
               </li>
               <li>
                 <strong className="text-slate-700">Choose CUDA</strong> only if you're certain your PC has a
-                dedicated NVIDIA graphics card (e.g. GeForce or RTX). It will not work on AMD or Intel GPUs.
+                dedicated NVIDIA graphics card (e.g. GeForce or RTX). It will not work on AMD or Intel GPUs,
+                or on machines with no dedicated GPU.
               </li>
             </ul>
             <div className="md:border-l md:border-slate-200 md:pl-8">
@@ -173,7 +175,7 @@ export default function GetOrieon() {
               <ol className="space-y-1 text-xs text-slate-500 leading-relaxed list-decimal list-inside">
                 <li>Press <code className="rounded bg-slate-200 px-1 py-0.5 text-[11px] font-mono">Ctrl + Shift + Esc</code> to open Task Manager</li>
                 <li>Click the <strong className="text-slate-700">Performance</strong> tab</li>
-                <li>Look at the entries on the left — if you see <strong className="text-slate-700">GPU 0</strong> or <strong className="text-slate-700">GPU 1</strong> named "NVIDIA GeForce/RTX", download <strong className="text-slate-700">CUDA</strong>. If it says "AMD" or "Intel", download <strong className="text-slate-700">Vulkan</strong>.</li>
+                <li>Look at the entries on the left: if you see <strong className="text-slate-700">GPU 0</strong> or <strong className="text-slate-700">GPU 1</strong> named "NVIDIA GeForce/RTX", download <strong className="text-slate-700">CUDA</strong>. If it says "AMD" or "Intel", or there's no GPU entry at all, download <strong className="text-slate-700">Vulkan</strong>.</li>
               </ol>
             </div>
           </div>

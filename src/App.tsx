@@ -57,12 +57,11 @@ function PageTitle() {
 function Layout() {
   const { pathname } = useLocation()
 
-  if (pathname === '/dashboard' || pathname === '/checkout' || pathname === '/ad') {
+  if (pathname === '/dashboard' || pathname === '/checkout') {
     return (
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
-        <Route path="/ad" element={<AdPage />} />
       </Routes>
     )
   }

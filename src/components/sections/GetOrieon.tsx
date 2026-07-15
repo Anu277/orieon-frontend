@@ -3,9 +3,8 @@ import { Download, Bell, Monitor, Keyboard, HardDrive, Zap, Cpu, Clock, BookOpen
 import NotifyModal from '../NotifyModal'
 import DownloadRulesModal from '../DownloadRulesModal'
 
-const CDN_BASE = 'https://cdn.orieon.in/installer'
-const VULKAN_URL = `${CDN_BASE}/orieon-3.0.0-vulkan-setup.exe`
-const CUDA_URL = `${CDN_BASE}/orieon-3.0.0-cuda-setup.exe`
+const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? '' : 'https://api.orieon.in'
 
 const requirements = [
   { icon: Monitor, label: 'OS', value: 'Windows 10 / 11', sub: '64-bit' },
@@ -17,11 +16,21 @@ const requirements = [
 
 export default function GetOrieon() {
   const [notifyPlatform, setNotifyPlatform] = useState<'macos' | 'linux' | null>(null)
-  const [pendingDownload, setPendingDownload] = useState<string | null>(null)
+  const [pendingDownload, setPendingDownload] = useState<'vulkan' | 'cuda' | null>(null)
+  const [downloadError, setDownloadError] = useState<string | null>(null)
 
-  function confirmDownload() {
-    if (pendingDownload) window.location.href = pendingDownload
+  async function confirmDownload() {
+    if (!pendingDownload) return
+    const variant = pendingDownload
     setPendingDownload(null)
+    try {
+      const res = await fetch(`${API_BASE}/api/download/${variant}`, { method: 'POST' })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const data = await res.json()
+      window.location.href = data.url
+    } catch {
+      setDownloadError('Could not start the download. Please try again in a moment.')
+    }
   }
 
   return (
@@ -78,7 +87,7 @@ export default function GetOrieon() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mb-3">
               <button
                 type="button"
-                onClick={() => setPendingDownload(VULKAN_URL)}
+                onClick={() => setPendingDownload('vulkan')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white bg-zinc-900 shadow-sm hover:bg-zinc-800 hover:shadow-lg transition"
               >
                 <Download className="h-4 w-4 shrink-0" />
@@ -86,13 +95,16 @@ export default function GetOrieon() {
               </button>
               <button
                 type="button"
-                onClick={() => setPendingDownload(CUDA_URL)}
+                onClick={() => setPendingDownload('cuda')}
                 className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white bg-zinc-900 shadow-sm hover:bg-zinc-800 hover:shadow-lg transition"
               >
                 <Download className="h-4 w-4 shrink-0" />
                 <span>Download .exe (CUDA, 940 MB)</span>
               </button>
             </div>
+            {downloadError && (
+              <p className="text-xs text-red-600 mb-3">{downloadError}</p>
+            )}
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-1.5 text-xs text-slate-400">
                 <Clock className="h-3.5 w-3.5" /> ~5 min install and 13 min setup

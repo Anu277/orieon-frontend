@@ -3,7 +3,7 @@ import { X, Monitor, Users, ShieldOff, AlertTriangle, Download } from 'lucide-re
 interface Props {
   open: boolean
   onClose: () => void
-  onConfirm: () => void
+  onConfirm: () => void | Promise<void>
 }
 
 const rules = [

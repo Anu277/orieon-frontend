@@ -91,12 +91,14 @@ export default function Navbar() {
 
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            to="/dashboard"
+          <a
+            href="https://user.orieon.in"
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-all hover:bg-accent-600 hover:shadow-md"
           >
             Sign In
-          </Link>
+          </a>
         </div>
 
         {/* Mobile toggle */}
@@ -132,12 +134,14 @@ export default function Navbar() {
                 Download
               </Link>
               <div className="mt-2 pt-2 border-t border-slate-100">
-                <Link
-                  to="/dashboard"
+                <a
+                  href="https://user.orieon.in"
+                  target="_blank"
+                  rel="noreferrer"
                   className="flex items-center justify-center gap-2 w-full rounded-lg bg-accent py-2.5 text-sm font-semibold text-white"
                 >
                   Sign In
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>

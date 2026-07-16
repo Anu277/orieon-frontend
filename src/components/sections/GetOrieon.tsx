@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Download, Bell, Monitor, Keyboard, HardDrive, Zap, Cpu, Clock, BookOpen, Terminal, HelpCircle } from 'lucide-react'
+import { Download, Bell, Monitor, Keyboard, HardDrive, Zap, Cpu, Clock, BookOpen, Terminal, HelpCircle, Sparkles } from 'lucide-react'
 import NotifyModal from '../NotifyModal'
 import DownloadRulesModal from '../DownloadRulesModal'
+import InstallerPickerModal from '../InstallerPickerModal'
 
 const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   ? '' : 'https://api.orieon.in'
@@ -18,6 +19,7 @@ export default function GetOrieon() {
   const [notifyPlatform, setNotifyPlatform] = useState<'macos' | 'linux' | null>(null)
   const [pendingDownload, setPendingDownload] = useState<'vulkan' | 'cuda' | null>(null)
   const [downloadError, setDownloadError] = useState<string | null>(null)
+  const [showPicker, setShowPicker] = useState(false)
 
   async function confirmDownload() {
     if (!pendingDownload) return
@@ -118,6 +120,13 @@ export default function GetOrieon() {
                 className="flex items-center gap-1.5 text-xs font-medium text-accent underline underline-offset-2 hover:text-accent-600"
               >
                 <HelpCircle className="h-3.5 w-3.5" /> What to choose?
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowPicker(true)}
+                className="flex items-center gap-1.5 text-xs font-semibold text-accent underline underline-offset-2 hover:text-accent-600"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Help me choose
               </button>
             </div>
           </div>
@@ -233,6 +242,11 @@ export default function GetOrieon() {
         open={pendingDownload !== null}
         onClose={() => setPendingDownload(null)}
         onConfirm={confirmDownload}
+      />
+      <InstallerPickerModal
+        open={showPicker}
+        onClose={() => setShowPicker(false)}
+        onPick={(variant) => setPendingDownload(variant)}
       />
     </section>
   )

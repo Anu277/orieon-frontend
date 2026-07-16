@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 const links = {
   Product: [
+    { label: 'About', href: '/about' },
     { label: 'Features', href: '/#features' },
     { label: 'How It Works', href: '/#how-it-works' },
     { label: 'Languages', href: '/#languages' },

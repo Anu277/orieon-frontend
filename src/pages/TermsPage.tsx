@@ -13,7 +13,7 @@ export default function TermsPage() {
       </Section>
 
       <Section title="Account">
-        <p>You must create an account to use Orieon. You are responsible for providing accurate information, keeping your password secure, and all activity that occurs under your account. Accounts that violate these terms may be suspended or terminated without refund.</p>
+        <p>You must create an account to use Orieon. You are responsible for providing accurate information, keeping your password secure, and all activity that occurs under your account. Accounts that violate these terms may be suspended or terminated. For conduct-related violations (see Acceptable Use), any refund owed on an active paid plan is pro-rated for unused days as described in our <a href="/refund" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">Refund Policy</a>; a banned account cannot be reactivated or used to purchase again.</p>
       </Section>
 
       <Section title="Pricing & plans">
@@ -42,6 +42,8 @@ export default function TermsPage() {
           <li>Share account credentials or activation codes</li>
           <li>Attempt to access other users' data</li>
           <li>Create fake or cracked builds of Orieon</li>
+          <li>Submit reviews or issue reports containing hate speech, harassment, threats, spam, or explicit/inappropriate screenshots</li>
+          <li>Include passwords, license keys, or other sensitive personal data in screenshots you submit to us</li>
         </ul>
       </Section>
 

@@ -28,9 +28,14 @@ export default function RefundPage() {
         <ul className="list-disc list-inside space-y-1 mt-2">
           <li>You changed your mind more than 7 days after purchase</li>
           <li>Your device does not meet the minimum system requirements (check the <a href="/downloads#requirements" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">requirements page</a> before purchasing)</li>
-          <li>Your account was suspended due to a violation of our Terms of Service</li>
           <li>More than 30 days have passed since the purchase date</li>
+          <li>Your account was suspended for tampering, license forgery, piracy, or bypassing security mechanisms, see "Account bans" below</li>
         </ul>
+      </Section>
+
+      <Section title="Account bans">
+        <p>If your account is suspended for a conduct violation, such as abusive or spam content in reviews and issue reports, sharing credentials, or other breaches of our Terms of Service, any active paid plan is refunded on a pro-rated basis for unused days. For example, if you used 15 days of a 30-day plan before the ban, the remaining 15 unused days are refunded, roughly 50% of what you paid. A banned account cannot be reactivated or used to purchase again.</p>
+        <p className="mt-3">This pro-rating does not apply to bans resulting from tampering with the application, forging or cracking licenses, or otherwise bypassing security mechanisms, those result in immediate suspension with no refund, per our <a href="/terms" className="text-[#FF4D00] hover:text-[#FF6A20] transition-colors">Terms of Service</a>.</p>
       </Section>
 
       <Section title="International purchases (Paddle)">

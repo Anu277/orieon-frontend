@@ -3,7 +3,9 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import LegalNoticePopup from './components/LegalNoticePopup'
+import ScrollToTopButton from './components/ScrollToTopButton'
 import HomePage from './pages/HomePage'
+import AboutPage from './pages/AboutPage'
 import DownloadsPage from './pages/DownloadsPage'
 import ContactPage from './pages/ContactPage'
 import PrivacyPage from './pages/PrivacyPage'
@@ -28,6 +30,7 @@ function ScrollToTop() {
 
 const PAGE_TITLES: Record<string, string> = {
   '/': 'Orieon - Offline AI Video Player',
+  '/about': 'About - Orieon',
   '/downloads': 'Download - Orieon',
   '/contact': 'Contact Us - Orieon',
   '/privacy': 'Privacy Policy - Orieon',
@@ -53,15 +56,20 @@ function PageTitle() {
   return null
 }
 
+// Serving on the dedicated user.orieon.in subdomain -always the dashboard,
+// regardless of path, same Cloudflare Pages deployment as orieon.in.
+const IS_USER_SUBDOMAIN = window.location.hostname === 'user.orieon.in'
+
 // Pages that render fullscreen without the site navbar/footer
 function Layout() {
   const { pathname } = useLocation()
 
-  if (pathname === '/dashboard' || pathname === '/checkout') {
+  if (IS_USER_SUBDOMAIN || pathname === '/dashboard' || pathname === '/checkout') {
     return (
       <Routes>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
+        {IS_USER_SUBDOMAIN && <Route path="*" element={<DashboardPage />} />}
       </Routes>
     )
   }
@@ -74,6 +82,7 @@ function Layout() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/downloads" element={<DownloadsPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
@@ -92,6 +101,7 @@ function Layout() {
         </main>
         <Footer />
       </div>
+      <ScrollToTopButton />
     </>
   )
 }

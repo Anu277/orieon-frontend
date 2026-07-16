@@ -1,21 +1,25 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Send, X, CheckCircle, AlertTriangle, Loader2, ImageIcon, ChevronDown } from 'lucide-react'
+import {
+  Send, X, CheckCircle, AlertTriangle, Loader2, ImageIcon, ChevronDown,
+  MessageSquareText, Languages, PlayCircle, Flame, Mic, Captions, Wrench, Gauge, HelpCircle,
+  type LucideIcon,
+} from 'lucide-react'
 
 const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   ? '' : 'https://api.orieon.in'
 
-const CATEGORIES = [
-  { value: 'bug',         label: 'Transcription not working' },
-  { value: 'bug',         label: 'Translation issue' },
-  { value: 'bug',         label: 'Video playback problem' },
-  { value: 'crash',       label: 'App crash / freeze' },
-  { value: 'bug',         label: 'Audio not detected' },
-  { value: 'bug',         label: 'Subtitles display issue' },
-  { value: 'other',       label: 'Setup / installation problem' },
-  { value: 'performance', label: 'Performance / slow' },
-  { value: 'other',       label: 'Other' },
-] as const
+const CATEGORIES: { value: string; label: string; icon: LucideIcon }[] = [
+  { value: 'bug',         label: 'Transcription not working', icon: MessageSquareText },
+  { value: 'bug',         label: 'Translation issue', icon: Languages },
+  { value: 'bug',         label: 'Video playback problem', icon: PlayCircle },
+  { value: 'crash',       label: 'App crash / freeze', icon: Flame },
+  { value: 'bug',         label: 'Audio not detected', icon: Mic },
+  { value: 'bug',         label: 'Subtitles display issue', icon: Captions },
+  { value: 'other',       label: 'Setup / installation problem', icon: Wrench },
+  { value: 'performance', label: 'Performance / slow', icon: Gauge },
+  { value: 'other',       label: 'Other', icon: HelpCircle },
+]
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif']
@@ -97,8 +101,11 @@ export default function ReportPage() {
   const inputCls = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-900 placeholder:text-slate-400 outline-none focus:border-accent focus:ring-2 focus:ring-accent/10 transition-colors'
 
   return (
-    <div className="py-16">
-      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+    <div className="relative py-16 overflow-hidden">
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[280px] rounded-full bg-[radial-gradient(circle,rgba(255,77,0,0.10)_0%,transparent_70%)] blur-3xl"
+      />
+      <div className="relative mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
 
         <motion.div className="mb-10 text-center" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <span className="section-badge mb-4 inline-flex">Report</span>
@@ -108,31 +115,44 @@ export default function ReportPage() {
 
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.05 }}>
           {status === 'success' ? (
-            <div className="flex flex-col items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 py-16 text-center">
-              <CheckCircle className="h-10 w-10 text-emerald-500" />
-              <p className="font-semibold text-emerald-800">Report Submitted</p>
-              <p className="text-sm text-emerald-600">Thanks for letting us know. We will investigate and follow up if needed.</p>
-            </div>
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+              className="relative flex flex-col items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 py-16 text-center overflow-hidden"
+            >
+              <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-[220px] h-[140px] rounded-full bg-emerald-400/20 blur-3xl" />
+              <motion.div
+                initial={{ scale: 0 }} animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 15, delay: 0.1 }}
+                className="relative"
+              >
+                <CheckCircle className="h-10 w-10 text-emerald-500" />
+              </motion.div>
+              <p className="relative font-semibold text-emerald-800">Report Submitted</p>
+              <p className="relative text-sm text-emerald-600">Thanks for letting us know. We will investigate and follow up if needed.</p>
+            </motion.div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-7 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
 
               {/* Email */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-slate-700">Email <span className="text-accent">*</span></label>
+                <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Email <span className="text-accent">*</span></label>
                 <input type="email" required value={email} onChange={e => setEmail(e.target.value)} className={inputCls} placeholder="your@email.com" />
               </div>
 
               {/* Category dropdown */}
               <div ref={dropdownRef} className="relative">
-                <label className="mb-1.5 block text-[12px] font-medium text-slate-700">Category <span className="text-accent">*</span></label>
+                <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Category <span className="text-accent">*</span></label>
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(o => !o)}
                   className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-[13px] transition-colors ${
-                    dropdownOpen ? 'border-accent/40 bg-accent/[0.03]' : 'border-slate-200 bg-white hover:border-slate-300'
+                    dropdownOpen ? 'border-accent/50 bg-accent/[0.03] ring-2 ring-accent/10' : 'border-slate-200 bg-white hover:border-slate-300'
                   } ${categoryIndex < 0 ? 'text-slate-400' : 'text-slate-900'}`}
                 >
-                  <span>{categoryIndex < 0 ? 'Select a category' : CATEGORIES[categoryIndex].label}</span>
+                  <span className="flex items-center gap-2">
+                    {categoryIndex >= 0 && (() => { const Icon = CATEGORIES[categoryIndex].icon; return <Icon className="w-3.5 h-3.5 text-accent" /> })()}
+                    {categoryIndex < 0 ? 'Select a category' : CATEGORIES[categoryIndex].label}
+                  </span>
                   <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
@@ -140,16 +160,17 @@ export default function ReportPage() {
                     <motion.div
                       initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute z-50 w-full mt-1.5 rounded-xl border border-slate-200 bg-white overflow-hidden shadow-lg"
+                      className="absolute z-50 w-full mt-1.5 rounded-xl border border-slate-200 bg-white overflow-hidden shadow-lg p-1"
                     >
                       {CATEGORIES.map((cat, i) => (
                         <button
                           key={i} type="button"
                           onClick={() => { setCategoryIndex(i); setDropdownOpen(false) }}
-                          className={`w-full text-left px-4 py-2.5 text-[13px] transition-colors ${
+                          className={`w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-lg text-[13px] transition-colors ${
                             categoryIndex === i ? 'bg-accent/10 text-accent' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                           }`}
                         >
+                          <cat.icon className="w-3.5 h-3.5 shrink-0 opacity-70" />
                           {cat.label}
                         </button>
                       ))}
@@ -160,7 +181,7 @@ export default function ReportPage() {
 
               {/* Description */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-slate-700">Description <span className="text-accent">*</span></label>
+                <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Description <span className="text-accent">*</span></label>
                 <textarea required minLength={10} rows={5} value={description}
                   onChange={e => setDescription(e.target.value)}
                   className={`${inputCls} resize-none`}
@@ -172,7 +193,7 @@ export default function ReportPage() {
 
               {/* Screenshot */}
               <div>
-                <label className="mb-1.5 block text-[12px] font-medium text-slate-700">Screenshot <span className="text-slate-400">(optional)</span></label>
+                <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Screenshot <span className="normal-case font-normal text-slate-400">(optional)</span></label>
                 {imagePreview ? (
                   <div className="relative rounded-xl overflow-hidden border border-slate-200">
                     <img src={imagePreview} alt="Preview" className="w-full max-h-[240px] object-contain" />
@@ -206,9 +227,11 @@ export default function ReportPage() {
               {/* Submit */}
               <button type="submit" disabled={!isValid || status === 'submitting'}
                 className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-[13px] transition-colors ${
-                  !isValid || status === 'submitting'
-                    ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                    : 'bg-accent text-white hover:bg-orange-600'
+                  status === 'submitting'
+                    ? 'bg-slate-100 text-slate-400 cursor-wait'
+                    : !isValid
+                      ? 'bg-accent/10 text-accent/40 cursor-not-allowed'
+                      : 'bg-accent text-white shadow-sm hover:bg-orange-600 hover:shadow-md active:scale-[0.98]'
                 }`}>
                 {status === 'submitting' ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Submitting...</> : <><Send className="w-3.5 h-3.5" />Submit Report</>}
               </button>

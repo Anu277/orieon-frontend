@@ -45,3 +45,17 @@
 ::-webkit-scrollbar-track { background: #f8fafc; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Thin orange horizontal scrollbar for dark code/terminal blocks */
+.scrollbar-code-orange::-webkit-scrollbar { height: 4px; }
+.scrollbar-code-orange::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-code-orange::-webkit-scrollbar-thumb { background: rgba(255, 106, 0, 0.6); border-radius: 999px; }
+.scrollbar-code-orange::-webkit-scrollbar-thumb:hover { background: rgba(255, 106, 0, 0.85); }
+.scrollbar-code-orange { scrollbar-width: thin; scrollbar-color: rgba(255, 106, 0, 0.6) transparent; }
+
+/* Minimal light-orange vertical scrollbar for scrollable panels */
+.scrollbar-orange-thin::-webkit-scrollbar { width: 5px; }
+.scrollbar-orange-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-orange-thin::-webkit-scrollbar-thumb { background: rgba(255, 140, 0, 0.35); border-radius: 999px; }
+.scrollbar-orange-thin::-webkit-scrollbar-thumb:hover { background: rgba(255, 140, 0, 0.55); }
+.scrollbar-orange-thin { scrollbar-width: thin; scrollbar-color: rgba(255, 140, 0, 0.35) transparent; }

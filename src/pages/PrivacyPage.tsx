@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="Account data we collect">
-        <p>When you create an account we collect your email address for authentication, password recovery, and license delivery. Your password is stored as a bcrypt hash, we cannot read it. We also determine your country from your IP address at signup for regional pricing and analytics, we do not store your full IP address permanently.</p>
+        <p>When you create an account we collect your email address for authentication, password recovery, and license delivery. Your password is stored as a bcrypt hash, we cannot read it. We also determine your country from your IP address at signup for regional pricing and analytics, we do not store your full IP address permanently. You may choose an avatar from our built-in preset collection, this selection (a URL referencing the preset image) is stored on your account; we do not support uploading a personal photo.</p>
       </Section>
 
       <Section title="Device & hardware data we collect">
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="User-submitted data">
-        <p>Reviews and feedback are tied to your device ID rather than your email for anonymity. Issue reports include a bug description, optional context, and optionally a screenshot, along with your device ID for debugging purposes. Screenshots attached to issue reports are stored in our cloud storage (Cloudflare R2) and are not publicly accessible.</p>
+        <p>Reviews and feedback are tied to your device ID rather than your email for anonymity. When you submit an issue report, the app automatically attaches recent app log excerpts from your device (containing diagnostic information such as app actions and errors, not your video/audio content) along with your bug description, optional context, optionally a screenshot, and your device ID, all for debugging purposes only. Log excerpts and screenshots attached to issue reports are stored in our cloud storage (Cloudflare R2) and are not publicly accessible.</p>
       </Section>
 
       <Section title="Security monitoring">

@@ -152,7 +152,7 @@ export default function CheckoutPage() {
     <div className="relative flex min-h-screen flex-col items-center overflow-hidden bg-[#f8f8f7] px-5 pb-12 pt-8 sm:pt-12">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(255,77,0,0.10),transparent_68%)]" />
       {/* Counts down to the real CheckoutToken.expires_at from the backend, not a fresh
-          client-side 5:00 — so page-load/network lag before this renders doesn't get
+          client-side 5:00, so page-load/network lag before this renders doesn't get
           silently added on top of the real deadline. */}
       <div className="relative mb-7 flex flex-col items-center gap-1.5 text-center">
         <div className="flex items-center gap-2.5">

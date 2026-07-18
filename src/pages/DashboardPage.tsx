@@ -7,6 +7,7 @@ import {
   Mail, Calendar, Lock, ArrowRight, CreditCard, Bell,
   Info, Download as DownloadIcon, Gift, ChevronDown, Zap,
   Image as ImageIcon, Bug, MessageSquareText, Sparkles, ShieldCheck, Menu, Trash2, Shuffle,
+  Languages, Subtitles, MessageSquare,
 } from 'lucide-react'
 
 const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
@@ -306,15 +307,76 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
   )
   const [dontRemind, setDontRemind] = useState(false)
 
+  // Forgot password flow: pre-login, no session yet, so it collects its own email
+  const [view, setView] = useState<'login' | 'forgot'>('login')
+  const [forgotStep, setForgotStep] = useState<'email' | 'code' | 'password' | 'done'>('email')
+  const [forgotEmail, setForgotEmail] = useState('')
+  const [forgotCode, setForgotCode] = useState('')
+  const [resetToken, setResetToken] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [forgotLoading, setForgotLoading] = useState(false)
+  const [forgotError, setForgotError] = useState('')
+
+  const openForgot = () => { setView('forgot'); setForgotStep('email'); setForgotEmail(email); setForgotError('') }
+  const backToLogin = () => { setView('login'); setError(''); setForgotError('') }
+
+  const sendResetCode = async () => {
+    if (!forgotEmail.trim()) return
+    setForgotLoading(true); setForgotError('')
+    try {
+      const res = await fetch(`${API}/api/auth/forgot-password`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: forgotEmail.trim() }),
+      })
+      if (!res.ok) throw new Error()
+      setForgotStep('code')
+    } catch { setForgotError('Failed to send code. Check the email and try again.') }
+    finally { setForgotLoading(false) }
+  }
+
+  const verifyResetCode = async () => {
+    if (!forgotCode.trim()) return
+    setForgotLoading(true); setForgotError('')
+    try {
+      const res = await fetch(`${API}/api/auth/verify-reset-code`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: forgotEmail.trim(), code: forgotCode.trim() }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.detail || 'Invalid code')
+      setResetToken(data.token)
+      setForgotStep('password')
+    } catch (e: any) { setForgotError(e.message || 'Invalid code') }
+    finally { setForgotLoading(false) }
+  }
+
+  const submitNewPassword = async () => {
+    if (newPassword !== confirmPassword) { setForgotError('Passwords do not match'); return }
+    if (newPassword.length < 8) { setForgotError('Password must be at least 8 characters'); return }
+    setForgotLoading(true); setForgotError('')
+    try {
+      const res = await fetch(`${API}/api/auth/reset-password`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: resetToken, new_password: newPassword }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.detail || 'Failed to update password')
+      setForgotStep('done')
+    } catch (e: any) { setForgotError(e.message || 'Failed to update password') }
+    finally { setForgotLoading(false) }
+  }
+
   const dismissSignupNotice = () => {
     if (dontRemind) localStorage.setItem(SIGNUP_NOTICE_DISMISSED_KEY, '1')
     setShowSignupNotice(false)
   }
 
   const highlights = [
-    { Icon: Mail, title: 'AI Translate', sub: 'Instantly translate subtitles into 100+ languages.' },
-    { Icon: FileText, title: 'AI Transcribe', sub: 'Accurate transcripts with speaker detection.' },
-    { Icon: Monitor, title: 'AI Chat with Video', sub: 'Ask questions and get answers based on the video content.' },
+    { Icon: Subtitles, title: 'Transcribe', sub: 'Accurate transcripts with speaker detection.' },
+    { Icon: Languages, title: 'Translate', sub: 'Instantly translate subtitles into 100+ languages.' },
+    { Icon: MessageSquare, title: 'Orin AI Search', sub: 'Finds moments and answers with exact timestamps.' },
+    { Icon: FileText, title: 'Summarize', sub: 'Concise summaries with highlights and navigable timestamps.' },
   ]
 
   const submit = async (e: React.FormEvent) => {
@@ -389,7 +451,7 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
       </AnimatePresence>
 
       {/* Full-screen background image */}
-      <img src="/dashboard-bg.webp" alt="" aria-hidden
+      <img src="/dashboard-bg.jpg" alt="" aria-hidden
         className="absolute inset-0 w-full h-full pointer-events-none"
         style={{ objectFit: 'cover', objectPosition: 'center', zIndex: 0 }} />
       {/* Subtle light overlay so bg image doesn't overpower */}
@@ -417,15 +479,15 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
           <p className="text-[42px] font-bold leading-[1.04]" style={{ color: '#0f172a' }}>AI Video Player</p>
           <p className="text-[42px] font-bold leading-[1.04] mb-5" style={{ color: '#FF5A1F' }}>Understand Everything.</p>
           <p className="text-[15px] leading-7 mb-7" style={{ color: '#64748b', maxWidth: '420px' }}>
-            Play videos with AI superpowers. Translate, transcribe, and chat with any video using intelligent subtitles.
+            Play videos with superpowers. Transcribe, translate, search, and summarize any video using intelligent subtitles.
           </p>
           <div className="grid gap-4 max-w-[500px]">
-            {highlights.map(({ Icon, title, sub }, index) => (
+            {highlights.map(({ Icon, title, sub }) => (
               <div
                 key={title}
                 className="flex items-start gap-4 rounded-2xl px-4 py-4"
                 style={{
-                  background: index === 1 ? '#f1f5f9' : '#ffffff',
+                  background: '#ffffff',
                   border: '1px solid #e2e8f0',
                   boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
                 }}>
@@ -460,7 +522,9 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
             >
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FF7A1A' }}>Dashboard Sign In</p>
-                <p className="text-[12px] mt-1" style={{ color: '#94a3b8' }}>Use the same credentials as your desktop app.</p>
+                <p className="text-[12px] mt-1" style={{ color: '#94a3b8' }}>
+                  {view === 'forgot' ? "We'll send a code to verify it's you." : 'Use the same credentials as your desktop app.'}
+                </p>
               </div>
               <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium" style={{ color: '#64748b' }}>
                 <CheckCircle className="h-3.5 w-3.5 text-[#FF7A1A]" />
@@ -470,11 +534,134 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
 
             {/* Centered heading */}
             <div className="text-center mb-7">
-              <h1 className="text-[28px] font-bold mb-2" style={{ color: '#0f172a' }}>Welcome back</h1>
-              <p className="text-[14px]" style={{ color: '#94a3b8' }}>Sign in to manage your Orieon devices, billing, and account.</p>
+              <h1 className="text-[28px] font-bold mb-2" style={{ color: '#0f172a' }}>
+                {view === 'forgot' ? 'Reset password' : 'Welcome back'}
+              </h1>
+              <p className="text-[14px]" style={{ color: '#94a3b8' }}>
+                {view === 'forgot' ? "We'll send a code to verify it's you." : 'Sign in to manage your Orieon devices, billing, and account.'}
+              </p>
             </div>
 
-            <form onSubmit={submit} className="space-y-4">
+          {view === 'forgot' ? (
+            <div className="space-y-4">
+              {forgotStep === 'email' && (
+                <>
+                  <div>
+                    <label className="block text-[13px] font-medium mb-1.5" style={{ color: '#64748b' }}>Email</label>
+                    <div className="relative">
+                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: '#cbd5e1' }} />
+                      <input type="email" value={forgotEmail} onChange={e => setForgotEmail(e.target.value)} required autoFocus
+                        placeholder="you@example.com"
+                        className="w-full pl-10 pr-4 py-3.5 rounded-2xl text-[14px] outline-none transition-all"
+                        style={{ background: '#f8fafc', border: '1px solid #e2e8f0', color: '#1e293b' }}
+                        onFocus={e => { e.target.style.borderColor = 'rgba(255,122,26,0.62)' }}
+                        onBlur={e => { e.target.style.borderColor = '#e2e8f0' }}
+                        onKeyDown={e => e.key === 'Enter' && sendResetCode()} />
+                    </div>
+                  </div>
+                  {forgotError && (
+                    <div className="flex items-center gap-2.5 p-3.5 rounded-xl text-[13px]"
+                      style={{ background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.15)', color: '#dc2626' }}>
+                      <AlertTriangle className="h-4 w-4 shrink-0" />{forgotError}
+                    </div>
+                  )}
+                  <button type="button" onClick={sendResetCode} disabled={forgotLoading || !forgotEmail.trim()}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-[15px] text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    style={{ background: 'linear-gradient(90deg, #FF5A1F 0%, #FF2D78 100%)' }}>
+                    {forgotLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    {forgotLoading ? 'Sending...' : 'Send reset code'}
+                  </button>
+                </>
+              )}
+
+              {forgotStep === 'code' && (
+                <>
+                  <p className="text-[12px] text-center" style={{ color: '#64748b' }}>
+                    Enter the 6-digit code sent to<br />
+                    <span className="font-medium" style={{ color: '#1e293b' }}>{forgotEmail}</span>
+                  </p>
+                  <input
+                    className="w-full text-center py-3.5 rounded-2xl text-[16px] tracking-[0.3em] outline-none transition-all"
+                    style={{ background: '#f8fafc', border: '1px solid #e2e8f0', color: '#1e293b' }}
+                    placeholder="000000" maxLength={6} inputMode="numeric" autoFocus
+                    value={forgotCode} onChange={e => setForgotCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    onKeyDown={e => e.key === 'Enter' && verifyResetCode()} />
+                  {forgotError && (
+                    <div className="flex items-center gap-2.5 p-3.5 rounded-xl text-[13px]"
+                      style={{ background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.15)', color: '#dc2626' }}>
+                      <AlertTriangle className="h-4 w-4 shrink-0" />{forgotError}
+                    </div>
+                  )}
+                  <button type="button" onClick={verifyResetCode} disabled={forgotLoading || forgotCode.length < 6}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-[15px] text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    style={{ background: 'linear-gradient(90deg, #FF5A1F 0%, #FF2D78 100%)' }}>
+                    {forgotLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    {forgotLoading ? 'Verifying...' : 'Verify code'}
+                  </button>
+                </>
+              )}
+
+              {forgotStep === 'password' && (
+                <>
+                  <div>
+                    <label className="block text-[13px] font-medium mb-1.5" style={{ color: '#64748b' }}>New password</label>
+                    <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} required autoFocus
+                      placeholder="Min. 8 characters"
+                      className="w-full px-4 py-3.5 rounded-2xl text-[14px] outline-none transition-all"
+                      style={{ background: '#f8fafc', border: '1px solid #e2e8f0', color: '#1e293b' }}
+                      onFocus={e => { e.target.style.borderColor = 'rgba(255,122,26,0.62)' }}
+                      onBlur={e => { e.target.style.borderColor = '#e2e8f0' }} />
+                  </div>
+                  <div>
+                    <label className="block text-[13px] font-medium mb-1.5" style={{ color: '#64748b' }}>Confirm password</label>
+                    <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required
+                      placeholder="Re-enter password"
+                      className="w-full px-4 py-3.5 rounded-2xl text-[14px] outline-none transition-all"
+                      style={{ background: '#f8fafc', border: '1px solid #e2e8f0', color: '#1e293b' }}
+                      onFocus={e => { e.target.style.borderColor = 'rgba(255,122,26,0.62)' }}
+                      onBlur={e => { e.target.style.borderColor = '#e2e8f0' }}
+                      onKeyDown={e => e.key === 'Enter' && submitNewPassword()} />
+                  </div>
+                  {forgotError && (
+                    <div className="flex items-center gap-2.5 p-3.5 rounded-xl text-[13px]"
+                      style={{ background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.15)', color: '#dc2626' }}>
+                      <AlertTriangle className="h-4 w-4 shrink-0" />{forgotError}
+                    </div>
+                  )}
+                  <button type="button" onClick={submitNewPassword} disabled={forgotLoading || !newPassword || !confirmPassword}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-[15px] text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                    style={{ background: 'linear-gradient(90deg, #FF5A1F 0%, #FF2D78 100%)' }}>
+                    {forgotLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    {forgotLoading ? 'Saving...' : 'Set new password'}
+                  </button>
+                </>
+              )}
+
+              {forgotStep === 'done' && (
+                <div className="text-center py-2">
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
+                    style={{ background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.25)' }}>
+                    <CheckCircle className="h-6 w-6" style={{ color: '#22c55e' }} />
+                  </div>
+                  <p className="text-[15px] font-bold mb-1.5" style={{ color: '#0f172a' }}>Password updated</p>
+                  <p className="text-[13px] mb-6" style={{ color: '#94a3b8' }}>You can now sign in with your new password.</p>
+                  <button type="button" onClick={backToLogin}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-[15px] text-white transition-all"
+                    style={{ background: 'linear-gradient(90deg, #FF5A1F 0%, #FF2D78 100%)' }}>
+                    Back to sign in
+                  </button>
+                </div>
+              )}
+
+              {forgotStep !== 'done' && (
+                <button type="button" onClick={backToLogin}
+                  className="w-full py-2 text-[12px] transition-colors" style={{ color: '#94a3b8' }}>
+                  ← Back to sign in
+                </button>
+              )}
+            </div>
+          ) : (
+          <form onSubmit={submit} className="space-y-4">
               {/* Email */}
               <div>
                 <label className="block text-[13px] font-medium mb-1.5" style={{ color: '#64748b' }}>Email</label>
@@ -484,8 +671,8 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
                     placeholder="you@example.com"
                     className="w-full pl-10 pr-4 py-3.5 rounded-2xl text-[14px] outline-none transition-all"
                     style={{ background: '#f8fafc', border: '1px solid #e2e8f0', color: '#1e293b' }}
-                    onFocus={e => { e.target.style.borderColor = 'rgba(255,122,26,0.62)'; e.target.style.background = '#f8fafc' }}
-                    onBlur={e => { e.target.style.borderColor = '#e2e8f0'; e.target.style.background = '#f8fafc' }} />
+                    onFocus={e => { e.target.style.borderColor = 'rgba(255,122,26,0.62)' }}
+                    onBlur={e => { e.target.style.borderColor = '#e2e8f0' }} />
                 </div>
               </div>
 
@@ -498,8 +685,8 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
                     placeholder="••••••••"
                     className="w-full pl-10 pr-11 py-3.5 rounded-2xl text-[14px] outline-none transition-all"
                     style={{ background: '#f8fafc', border: '1px solid #e2e8f0', color: '#1e293b' }}
-                    onFocus={e => { e.target.style.borderColor = 'rgba(255,122,26,0.62)'; e.target.style.background = '#f8fafc' }}
-                    onBlur={e => { e.target.style.borderColor = '#e2e8f0'; e.target.style.background = '#f8fafc' }} />
+                    onFocus={e => { e.target.style.borderColor = 'rgba(255,122,26,0.62)' }}
+                    onBlur={e => { e.target.style.borderColor = '#e2e8f0' }} />
                   <button type="button" onClick={() => setShowPw(s => !s)}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors"
                     style={{ color: '#cbd5e1' }}>
@@ -507,20 +694,20 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
                   </button>
                 </div>
                 <div className="flex justify-end mt-2">
-                  <a href="/account" className="text-[12px] font-medium transition-colors" style={{ color: '#FF6A20' }}>Forgot password?</a>
+                  <button type="button" onClick={openForgot} className="text-[12px] font-medium transition-colors" style={{ color: '#FF6A20' }}>Forgot password?</button>
                 </div>
               </div>
 
               {error && (
                 <div className="flex items-center gap-2.5 p-3.5 rounded-xl text-[13px]"
-                  style={{ background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.15)', color: '#f87171' }}>
+                  style={{ background: 'rgba(239,68,68,0.07)', border: '1px solid rgba(239,68,68,0.15)', color: '#dc2626' }}>
                   <AlertTriangle className="h-4 w-4 shrink-0" />{error}
                 </div>
               )}
 
               {/* Sign in button — orange to pink gradient like ref */}
               <button type="submit" disabled={loading || !email || !password}
-                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-[15px] text-zinc-900 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-[15px] text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{ background: 'linear-gradient(90deg, #FF5A1F 0%, #FF2D78 100%)', boxShadow: loading || !email || !password ? 'none' : '0 14px 36px rgba(255,77,0,0.28)' }}>
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {loading ? 'Signing in...' : 'Sign in'}
@@ -541,6 +728,7 @@ function LoginScreen({ onLogin }: { onLogin: (token: string, name: string) => vo
                 </p>
               </div>
             </form>
+          )}
           </div>
         </motion.div>
       </div>
@@ -1838,31 +2026,23 @@ function FeedbackTab({ subscription }: { subscription: Subscription | null }) {
   useEffect(() => { loadReviews(); loadIssues() }, [loadReviews, loadIssues])
 
   return (
-    <div className="relative rounded-2xl -m-8 p-8 overflow-hidden"
-      style={{
-        backgroundImage: 'url(/feedback-panel-bg.webp)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'top center',
-        backgroundRepeat: 'no-repeat',
-      }}>
-      <div className="relative space-y-5">
-        <div className="flex items-baseline gap-3">
-          <h1 className="text-[26px] font-bold text-zinc-900 tracking-tight">Feedback</h1>
-          <p className="text-[14px] font-semibold" style={{ color: '#FF6A20' }}>Leave a review or report an issue</p>
-        </div>
+    <div className="relative space-y-5">
+      <div className="flex items-baseline gap-3">
+        <h1 className="text-[26px] font-bold text-zinc-900 tracking-tight">Feedback</h1>
+        <p className="text-[14px] font-semibold" style={{ color: '#FF6A20' }}>Leave a review or report an issue</p>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_1fr_260px_340px] gap-6 items-start">
-          <div className="space-y-5">
-            <ReviewCard canReview={canReview} onSubmitted={loadReviews} />
-            <MyReviewsList reviews={reviews} loading={loadingReviews} />
-          </div>
-          <div className="space-y-5">
-            <ReportIssueCard onSubmitted={loadIssues} />
-            <MyIssuesList issues={issues} loading={loadingIssues} />
-          </div>
-          <FeedbackSidebar reviews={reviews} issues={issues} />
-          <GuidelinesColumn />
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1fr_1fr_260px_340px] gap-6 items-start">
+        <div className="space-y-5">
+          <ReviewCard canReview={canReview} onSubmitted={loadReviews} />
+          <MyReviewsList reviews={reviews} loading={loadingReviews} />
         </div>
+        <div className="space-y-5">
+          <ReportIssueCard onSubmitted={loadIssues} />
+          <MyIssuesList issues={issues} loading={loadingIssues} />
+        </div>
+        <FeedbackSidebar reviews={reviews} issues={issues} />
+        <GuidelinesColumn />
       </div>
     </div>
   )
@@ -2153,7 +2333,7 @@ function UpdatesTab({ subscription, devices }: {
       id: `pay-${p.id}`,
       kind: 'payment' as EventKind,
       title: `Payment received`,
-      detail: `${p.plan} — ${p.currency === 'INR' ? '₹' : '$'}${(p.amount / 100).toFixed(2)} · ${p.payment_provider} · #${p.invoice_number || p.id.slice(0, 8)}`,
+      detail: `${p.plan} · ${p.currency === 'INR' ? '₹' : '$'}${(p.amount / 100).toFixed(2)} · ${p.payment_provider} · #${p.invoice_number || p.id.slice(0, 8)}`,
       date: p.created_at,
       read: true,
       accent: '#22c55e',
@@ -2535,7 +2715,17 @@ function Dashboard({ name, onLogout }: { name: string; onLogout: () => void }) {
     }}>
       <Sidebar tab={tab} setTab={t => { setTab(t); setSidebarOpen(false) }} name={me?.name || name || ''} avatarUrl={me?.avatar_url} tier={tierLabel} onLogout={onLogout} unreadNotifs={unreadNotifs} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <main className="flex-1 overflow-y-auto min-w-0">
+      <main className="flex-1 overflow-y-auto min-w-0 relative">
+        {tab === 'feedback' && (
+          <div className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: 'url(/feedback-panel-bg.webp)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'top center',
+              backgroundRepeat: 'no-repeat',
+              zIndex: 0,
+            }} />
+        )}
         {/* Mobile top bar */}
         <div className="lg:hidden sticky top-0 z-30 flex items-center gap-3 px-4 py-3.5" style={{ background: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderBottom: '1px solid #e2e8f0' }}>
           <button onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg" style={{ background: 'rgba(255,140,0,0.12)' }}>
@@ -2557,7 +2747,7 @@ function Dashboard({ name, onLogout }: { name: string; onLogout: () => void }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className={`p-4 sm:p-6 lg:p-8 ${tab === 'feedback' ? 'max-w-[1500px]' : 'max-w-[1300px]'}`}
+              className={`relative z-10 p-4 sm:p-6 lg:p-8 ${tab === 'feedback' ? 'max-w-[1500px]' : 'max-w-[1300px]'}`}
             >
               {tab === 'overview' && <OverviewTab me={me} subscription={subscription} setTab={setTab} />}
               {tab === 'devices' && <DevicesTab me={me} devices={devices} removalRequests={removalRequests} onRequestRemoval={setRemovalDevice} onDevicesChanged={load} />}

@@ -2,9 +2,26 @@ import { motion } from 'framer-motion'
 
 const releases = [
   {
-    version: 'v3.0.0',
+    version: 'v3.1.0',
     tag: 'Latest',
     tagColor: 'accent',
+    date: 'July 2026',
+    product: 'Orieon',
+    headline: 'Polish pass across the whole app.',
+    items: [
+      'Transcription accuracy fix: reduced hallucinated text on silent/noisy audio',
+      'New animated startup and license-verification screen',
+      'Redesigned notifications panel, file context menu, and file info view',
+      'Searchable language picker for transcription and translation',
+      'Clearer device-linking notice shown before every sign-in',
+      'Sign-out and app-startup loading states no longer flash a blank screen',
+      'Various stability fixes to login, licensing, and account sync',
+    ],
+  },
+  {
+    version: 'v3.0.0',
+    tag: 'Stable',
+    tagColor: 'slate',
     date: 'March 2026',
     product: 'Orieon',
     headline: 'Built from scratch. Shipped as a native app.',

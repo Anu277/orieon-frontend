@@ -58,24 +58,28 @@ function PageTitle() {
 
 // Serving on the dedicated user.orieon.in subdomain -always the dashboard,
 // regardless of path, same Cloudflare Pages deployment as orieon.in.
-// Also treated as the dashboard host on localhost/127.0.0.1 + explicit
-// /dashboard path, so local dev can still reach it without faking the hostname.
+const IS_HOSTNAME_USER_SUBDOMAIN = window.location.hostname === 'user.orieon.in'
 const IS_LOCALHOST = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-const IS_USER_SUBDOMAIN = window.location.hostname === 'user.orieon.in'
-  || (IS_LOCALHOST && window.location.pathname.startsWith('/dashboard'))
 
 // Pages that render fullscreen without the site navbar/footer
 function Layout() {
   const { pathname } = useLocation()
 
+  // Recomputed per-route (not a module-level constant) so navigating away from
+  // /dashboard on localhost correctly falls back to the normal route tree and
+  // 404s, instead of the dashboard catch-all staying "sticky" for the rest of
+  // the session once it was true on the first page load.
+  const isUserSubdomain = IS_HOSTNAME_USER_SUBDOMAIN
+    || (IS_LOCALHOST && pathname.startsWith('/dashboard'))
+
   // /dashboard only exists on the dedicated subdomain now — on the main domain
   // it falls through to the normal route tree below and 404s like any other
   // undefined path. /checkout stays reachable from the main domain either way.
-  if (IS_USER_SUBDOMAIN || pathname === '/checkout') {
+  if (isUserSubdomain || pathname === '/checkout') {
     return (
       <Routes>
         <Route path="/checkout" element={<CheckoutPage />} />
-        {IS_USER_SUBDOMAIN && <Route path="*" element={<DashboardPage />} />}
+        {isUserSubdomain && <Route path="*" element={<DashboardPage />} />}
       </Routes>
     )
   }

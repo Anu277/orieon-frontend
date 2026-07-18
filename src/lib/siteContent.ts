@@ -36,13 +36,13 @@ let _loading: Promise<void> | null = null
 let _loaded = false
 
 const DEFAULTS: Record<string, string> = {
-  'hero.badge': 'V3.0 Intelligence',
+  'hero.badge': 'V3.1 Intelligence',
   'hero.subtitle': "The world's first AI-native video player that indexes every word, visual, and moment.",
   'pricing.title': 'Simple, transparent pricing.',
   'pricing.subtitle': 'Start free. Upgrade when you need more power.',
   'pricing.footer': 'All plans include offline processing. No data ever leaves your device.',
   'demo.title': 'Subtitles, Instantly.',
-  'demo.subtitle': 'Transcribe, translate, and search any video — completely offline. Powered by local AI, no cloud required.',
+  'demo.subtitle': 'Transcribe, translate, and search any video, completely offline. Powered by local AI, no cloud required.',
   'download.note': 'Free to start · Pro trial included · Works offline after setup',
 }
 

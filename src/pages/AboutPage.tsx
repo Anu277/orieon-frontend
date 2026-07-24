@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
   WifiOff, ShieldCheck, Cpu, Mic, Globe, Bot, FileText, Sliders,
-  Lock, Layers, DollarSign, Download, ArrowRight,
+  Lock, Layers, DollarSign, Download, ArrowRight, ChevronDown,
+  Briefcase, Code2, Server, Smartphone, Mail, Linkedin, Github,
 } from 'lucide-react'
 
 function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
@@ -44,6 +46,8 @@ const moat = [
 ]
 
 export default function AboutPage() {
+  const [showOpenToWork, setShowOpenToWork] = useState(false)
+
   return (
     <div className="bg-white text-slate-900">
 
@@ -163,7 +167,7 @@ export default function AboutPage() {
       <Rule />
 
       {/* ── Founder ──────────────────────────────────────────────────── */}
-      <section className="py-14 sm:py-24">
+      <section id="founder" className="py-14 sm:py-24 scroll-mt-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent mb-8 sm:mb-10">Who's behind this</p>
@@ -224,6 +228,153 @@ export default function AboutPage() {
               </div>
             </Reveal>
           </div>
+
+          {/* Open to work — separate block below the founder profile */}
+          <Reveal delay={0.12} className="mt-10 sm:mt-14">
+            <div className="flex justify-center">
+              <button
+                onClick={() => setShowOpenToWork(v => !v)}
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent hover:underline"
+              >
+                {showOpenToWork ? 'Hide' : "I'm also open to work"}
+                <motion.span
+                  animate={{ rotate: showOpenToWork ? 180 : 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-flex"
+                >
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </motion.span>
+              </button>
+            </div>
+
+            {showOpenToWork && (
+                <div className="mt-8 space-y-8">
+
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-4">What I bring</p>
+                    <div className="space-y-3">
+                      {[
+                        {
+                          icon: Code2,
+                          title: 'Full-stack product engineering',
+                          desc: 'React, TypeScript, C++, Python. I write the UI, the systems layer, and everything in between. No handoffs, no silos.',
+                        },
+                        {
+                          icon: Cpu,
+                          title: 'On-device AI & inference',
+                          desc: 'Shipped a production AI inference engine in C++ with CUDA and Vulkan backends. Whisper.cpp (GGML), llama.cpp (GGUF), and ONNX Runtime, all running locally.',
+                        },
+                        {
+                          icon: Bot,
+                          title: 'LLM & GenAI',
+                          desc: 'RAG pipelines with ChromaDB and LangChain, Gemini API integration, and semantic search grounded in local content, powering Orin AI.',
+                        },
+                        {
+                          icon: Server,
+                          title: 'Backend & infrastructure',
+                          desc: 'FastAPI, PostgreSQL, GCP Cloud Run. Built the auth, licensing, payments (Razorpay + Paddle), and admin systems for Orieon from scratch.',
+                        },
+                        {
+                          icon: Smartphone,
+                          title: 'Desktop app development',
+                          desc: 'Tauri for the shell, C++ for the AI engine, React for the UI. Shipped a real Windows installer with auto-update and license enforcement.',
+                        },
+                      ].map((item) => (
+                        <div key={item.title} className="flex items-start gap-4 rounded-2xl border border-slate-100 bg-slate-50/60 px-5 py-4 hover:border-slate-200 hover:bg-white transition-colors">
+                          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/8">
+                            <item.icon className="h-4 w-4 text-accent" />
+                          </div>
+                          <div>
+                            <p className="text-[13px] font-bold text-slate-900">{item.title}</p>
+                            <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">{item.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-3">Stack</p>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        'Python', 'C++', 'JavaScript', 'SQL',
+                        'PyTorch', 'scikit-learn', 'NumPy', 'pandas',
+                        'YOLO (OBB)', 'OpenCV', 'MediaPipe', 'SAM', 'DINOv2', 'CLIP', 'V-JEPA', 'PaddleOCR',
+                        'Gemini SDK', 'LangChain', 'ChromaDB', 'RAG', 'llama.cpp', 'whisper.cpp',
+                        'TensorRT', 'NVIDIA DeepStream', 'ONNX Runtime', 'Docker', 'NVIDIA Isaac Sim',
+                        'FastAPI', 'Tauri', 'React', 'TypeScript', 'Node.js', 'Kafka',
+                        'PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'GCP Cloud Run', 'CUDA', 'Vulkan',
+                        'Git', 'Linux',
+                      ].map(tag => (
+                        <span key={tag} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-4">What I'm looking for</p>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {[
+                        { label: 'Role type',    value: 'Full-time or contract' },
+                        { label: 'Focus',        value: 'Product engineering, AI/ML infra, desktop or full-stack' },
+                        { label: 'Location',     value: 'Remote-first, open to relocation for the right offer' },
+                        { label: 'Availability', value: 'Available now' },
+                      ].map(item => (
+                        <div key={item.label} className="relative pl-4 border-l-2 border-slate-200">
+                          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{item.label}</p>
+                          <p className="text-[13px] font-semibold text-slate-800 mt-0.5">{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="border-2 border-accent bg-white px-6 py-8 sm:px-8">
+                    <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <Briefcase className="h-4 w-4 text-accent" />
+                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">Open to hire</p>
+                        </div>
+                        <p className="text-[15px] font-extrabold text-slate-900 leading-tight">
+                          Built this entire product solo.<br />
+                          <span className="text-slate-500 font-normal text-[13px]">Imagine what I could do on your team.</span>
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <a
+                          href="mailto:anuragbheemani.27@gmail.com"
+                          aria-label="Email me"
+                          className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white shadow-lg shadow-accent/30 transition-transform hover:scale-105"
+                        >
+                          <Mail className="h-4 w-4" />
+                        </a>
+                        <a
+                          href="https://linkedin.com/in/anurag-bheemani"
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="LinkedIn"
+                          className="flex h-11 w-11 items-center justify-center rounded-full bg-white/70 text-slate-700 shadow-sm backdrop-blur-sm transition-transform hover:scale-105 hover:text-slate-900"
+                        >
+                          <Linkedin className="h-4 w-4" />
+                        </a>
+                        <a
+                          href="https://github.com/anu277"
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="GitHub"
+                          className="flex h-11 w-11 items-center justify-center rounded-full bg-white/70 text-slate-700 shadow-sm backdrop-blur-sm transition-transform hover:scale-105 hover:text-slate-900"
+                        >
+                          <Github className="h-4 w-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+            )}
+          </Reveal>
         </div>
       </section>
 

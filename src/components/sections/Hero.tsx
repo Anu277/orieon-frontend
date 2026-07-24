@@ -19,6 +19,46 @@ const pills = [
   { icon: Zap, label: 'GPU Accelerated' },
 ]
 
+const aboutLinks = [
+  { label: 'Learn more about Orieon', to: '/about' },
+  { label: 'About me', to: '/about#founder' },
+]
+
+function FlipAboutLink() {
+  const [i, setI] = useState(0)
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const id = setInterval(() => setI(v => (v + 1) % aboutLinks.length), 2600)
+    return () => clearInterval(id)
+  }, [])
+
+  return (
+    <button
+      onClick={() => navigate(aboutLinks[i].to)}
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+      style={{ perspective: 400 }}
+    >
+      <span className="relative inline-block h-5 overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={aboutLinks[i].label}
+            className="block"
+            initial={{ rotateX: 90, opacity: 0 }}
+            animate={{ rotateX: 0, opacity: 1 }}
+            exit={{ rotateX: -90, opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: 'center center' }}
+          >
+            {aboutLinks[i].label}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <ArrowRight className="h-3.5 w-3.5" />
+    </button>
+  )
+}
+
 export default function Hero() {
   const [active, setActive] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
@@ -43,7 +83,7 @@ export default function Hero() {
   const resume = useCallback(() => { setIsPaused(false); startLoop() }, [startLoop])
 
   return (
-    <section className="relative overflow-x-hidden bg-white pt-16 pb-20">
+    <section className="relative overflow-x-hidden bg-white py-[50px]">
 
       {/* Animated Metaballs shader — soft colorful blobs behind the hero */}
       <HeroShaderBg />
@@ -78,6 +118,9 @@ export default function Hero() {
             Transcribe, translate, search, and summarize any video, entirely on your device.
             Powered by local AI. Zero cloud dependency.
           </p>
+          <div className="my-[50px] flex items-center justify-center">
+            <FlipAboutLink />
+          </div>
         </motion.div>
 
         {/* CTAs */}

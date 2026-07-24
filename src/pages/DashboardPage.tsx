@@ -8,6 +8,7 @@ import {
   Info, Download as DownloadIcon, Gift, ChevronDown, Zap,
   Image as ImageIcon, Bug, MessageSquareText, Sparkles, ShieldCheck, Menu, Trash2, Shuffle,
   Languages, Subtitles, MessageSquare,
+  PlayCircle, Flame, Mic, Captions, Wrench, Gauge, HelpCircle,
 } from 'lucide-react'
 
 const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
@@ -33,7 +34,7 @@ async function apiFetch(path: string, opts: RequestInit = {}) {
 
 interface Me { name: string; email: string; avatar_url: string | null; member_since: string; devices_used: number; devices_limit: number }
 interface Subscription { tier: string; is_active: boolean; plan_label: string; expires_at: string | null; issued_at: string | null; payments: Payment[] }
-interface Payment { id: string; plan: string; amount: number; currency: string; status: string; created_at: string; invoice_number: string; payment_provider: string }
+interface Payment { id: string; plan: string; amount: number; currency: string; status: string; created_at: string; invoice_number: string; payment_provider: string; payment_method: string; card_brand: string; card_last4: string }
 interface Device { id: string; device_name: string; hardware_id: string; hardware_id_short: string; cpu_model: string; registered_at: string; last_seen: string; is_blocked: boolean }
 interface RemovalRequest { id: string; device_id: string; device_name: string; reason: string; status: 'pending' | 'approved' | 'rejected'; admin_note: string; created_at: string; resolved_at: string | null }
 
@@ -1219,12 +1220,61 @@ function DevicesTab({ me, devices, removalRequests, onRequestRemoval, onDevicesC
 
 // ── Billing ────────────────────────────────────────────────────────────────────
 
+const CARD_BRAND_COLORS: Record<string, string> = {
+  visa: '#1A1F71',
+  mastercard: '#EB001B',
+  amex: '#016FD0',
+  rupay: '#0B5FA5',
+  diners: '#004A97',
+  discover: '#FF6000',
+}
+
+function PaymentMethodChip({ p }: { p: Payment }) {
+  const method = (p.payment_method || '').toLowerCase()
+
+  if (method === 'card' || method === 'emi') {
+    const brand = (p.card_brand || 'card').toLowerCase()
+    const color = CARD_BRAND_COLORS[brand] || '#475569'
+    return (
+      <div className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5" style={{ background: '#ffffff', border: '1px solid #e2e8f0' }}>
+        <div className="flex h-5 w-8 items-center justify-center rounded" style={{ background: color }}>
+          <CreditCard className="h-3 w-3 text-white" />
+        </div>
+        <span className="text-[11px] font-semibold text-zinc-600 capitalize">{brand}</span>
+        {p.card_last4 && <span className="text-[11px] font-mono text-zinc-400">•••• {p.card_last4}</span>}
+        {method === 'emi' && <span className="text-[10px] text-zinc-400">EMI</span>}
+      </div>
+    )
+  }
+
+  const labels: Record<string, string> = { upi: 'UPI', netbanking: 'Netbanking', wallet: 'Wallet' }
+  const label = labels[method] || (method ? method.toUpperCase() : '—')
+  return (
+    <span className="inline-flex items-center rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-zinc-500" style={{ background: '#f1f5f9', border: '1px solid #e2e8f0' }}>
+      {label}
+    </span>
+  )
+}
+
 function BillingTab({ subscription }: { subscription: Subscription | null }) {
   const payments = subscription?.payments ?? []
   const [page, setPage] = useState(1)
   const perPage = 8
   const totalPages = Math.ceil(payments.length / perPage)
   const visible = payments.slice((page - 1) * perPage, page * perPage)
+  const [resendState, setResendState] = useState<Record<string, 'idle' | 'sending' | 'sent' | 'error'>>({})
+
+  const requestInvoice = async (paymentId: string) => {
+    setResendState(s => ({ ...s, [paymentId]: 'sending' }))
+    try {
+      await apiFetch(`/api/payment/payments/${paymentId}/resend-invoice`, { method: 'POST' })
+      setResendState(s => ({ ...s, [paymentId]: 'sent' }))
+      setTimeout(() => setResendState(s => ({ ...s, [paymentId]: 'idle' })), 4000)
+    } catch {
+      setResendState(s => ({ ...s, [paymentId]: 'error' }))
+      setTimeout(() => setResendState(s => ({ ...s, [paymentId]: 'idle' })), 4000)
+    }
+  }
 
   return (
     <div className="space-y-5">
@@ -1238,22 +1288,39 @@ function BillingTab({ subscription }: { subscription: Subscription | null }) {
 
       <div className="rounded-2xl overflow-hidden" style={{ background: '#f8fafc', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid #e2e8f0' }}>
         {payments.length === 0 ? (
-          <div className="py-16 text-center">
-            <CreditCard className="h-8 w-8 text-zinc-400 mx-auto mb-3" />
+          <div className="py-14 px-6 text-center">
+            <div className="mx-auto mb-5 w-[280px] rounded-2xl p-5 text-left"
+              style={{ background: 'linear-gradient(135deg, #3b3f46 0%, #1c1e22 100%)', boxShadow: '0 10px 30px rgba(0,0,0,0.18)' }}>
+              <div className="flex items-center justify-between mb-8">
+                <div className="h-5 w-8 rounded" style={{ background: 'linear-gradient(135deg, #d4af6a, #f0d999)' }} />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Sample</span>
+              </div>
+              <p className="font-mono text-[15px] tracking-[0.15em] text-white/90 mb-4">•••• •••• •••• 4242</p>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-[8px] uppercase tracking-wider text-white/40 mb-0.5">Card holder</p>
+                  <p className="text-[11px] font-medium text-white/80">Your Name</p>
+                </div>
+                <span className="text-[13px] font-bold italic text-white/70">VISA</span>
+              </div>
+            </div>
             <p className="text-[13px] text-zinc-400">No payments yet</p>
+            <p className="text-[11px] text-zinc-400 mt-1">Once you subscribe, your payment method and invoices will appear here like this</p>
           </div>
         ) : (
           <>
             <table className="w-full">
               <thead>
                 <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
-                  {['Invoice #', 'Plan', 'Amount', 'Date', 'Status'].map(h => (
+                  {['Invoice #', 'Plan', 'Amount', 'Method', 'Date', 'Status', ''].map(h => (
                     <th key={h} className="text-left px-5 py-3.5 text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {visible.map((p, i) => (
+                {visible.map((p, i) => {
+                  const state = resendState[p.id] || 'idle'
+                  return (
                   <tr key={p.id} className="hover:bg-white/[0.02] transition-colors"
                     style={{ borderBottom: i < visible.length - 1 ? '1px solid #e2e8f0' : 'none' }}>
                     <td className="px-5 py-3.5"><code className="text-zinc-400 font-mono text-[11px]">{p.invoice_number || p.id.slice(0, 12)}</code></td>
@@ -1261,10 +1328,36 @@ function BillingTab({ subscription }: { subscription: Subscription | null }) {
                     <td className="px-5 py-3.5 text-[12px] font-semibold text-zinc-600">
                       {p.currency === 'INR' ? '₹' : '$'}{(p.amount / 100).toFixed(2)}
                     </td>
+                    <td className="px-5 py-3.5"><PaymentMethodChip p={p} /></td>
                     <td className="px-5 py-3.5 text-[12px] text-zinc-400">{fmtDate(p.created_at)}</td>
                     <td className="px-5 py-3.5"><StatusBadge status={p.status === 'captured' ? 'paid' : p.status} /></td>
+                    <td className="px-5 py-3.5 text-right">
+                      {p.status === 'captured' && (
+                        <button
+                          onClick={() => requestInvoice(p.id)}
+                          disabled={state === 'sending'}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold transition-colors disabled:opacity-50"
+                          style={{
+                            background: state === 'sent' ? '#dcfce7' : state === 'error' ? '#fee2e2' : '#fff7ed',
+                            color: state === 'sent' ? '#16a34a' : state === 'error' ? '#dc2626' : '#FF6A20',
+                            border: '1px solid ' + (state === 'sent' ? '#bbf7d0' : state === 'error' ? '#fecaca' : '#fed7aa'),
+                          }}
+                        >
+                          {state === 'sending' ? (
+                            <><Loader2 className="h-3 w-3 animate-spin" /> Sending…</>
+                          ) : state === 'sent' ? (
+                            <><CheckCircle className="h-3 w-3" /> Sent</>
+                          ) : state === 'error' ? (
+                            <><XCircle className="h-3 w-3" /> Failed</>
+                          ) : (
+                            <><Mail className="h-3 w-3" /> Request invoice</>
+                          )}
+                        </button>
+                      )}
+                    </td>
                   </tr>
-                ))}
+                  )
+                })}
               </tbody>
             </table>
             {totalPages > 1 && (
@@ -1482,11 +1575,16 @@ function ChangePasswordRow({ email }: { email?: string }) {
 // ── Feedback (Reviews + Report Issue) ────────────────────────────────────────
 
 const ISSUE_CATEGORIES = [
-  { value: 'bug', label: 'Bug report' },
-  { value: 'crash', label: 'App crash / freeze' },
-  { value: 'performance', label: 'Performance / slow' },
-  { value: 'feature', label: 'Feature request' },
-  { value: 'other', label: 'Other' },
+  { label: 'Transcription not working', value: 'bug', icon: MessageSquareText },
+  { label: 'Translation issue', value: 'bug', icon: MessageSquareText },
+  { label: 'Video playback problem', value: 'bug', icon: PlayCircle },
+  { label: 'App crash / freeze', value: 'crash', icon: Flame },
+  { label: 'Audio not detected', value: 'bug', icon: Mic },
+  { label: 'Subtitles display issue', value: 'bug', icon: Captions },
+  { label: 'Setup / installation problem', value: 'bug', icon: Wrench },
+  { label: 'Performance / slow', value: 'performance', icon: Gauge },
+  { label: 'Feature request', value: 'feature', icon: Sparkles },
+  { label: 'Other', value: 'other', icon: HelpCircle },
 ]
 
 function ReviewCard({ canReview, onSubmitted }: { canReview: boolean; onSubmitted: () => void }) {
@@ -1601,7 +1699,7 @@ function ReviewCard({ canReview, onSubmitted }: { canReview: boolean; onSubmitte
 }
 
 function ReportIssueCard({ onSubmitted }: { onSubmitted: () => void }) {
-  const [category, setCategory] = useState('')
+  const [categoryLabel, setCategoryLabel] = useState('')
   const [description, setDescription] = useState('')
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [imagePreview, setImagePreview] = useState<string | null>(null)
@@ -1609,7 +1707,7 @@ function ReportIssueCard({ onSubmitted }: { onSubmitted: () => void }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
 
-  const canSubmit = category !== '' && description.trim().length >= 5 && status !== 'sending'
+  const canSubmit = categoryLabel !== '' && description.trim().length >= 5 && status !== 'sending'
 
   const handleImage = (file: File) => {
     if (file.size > 5 * 1024 * 1024) return
@@ -1621,6 +1719,7 @@ function ReportIssueCard({ onSubmitted }: { onSubmitted: () => void }) {
 
   const submit = async () => {
     if (!canSubmit) return
+    const category = ISSUE_CATEGORIES.find(c => c.label === categoryLabel)?.value || ''
     setStatus('sending'); setError('')
     try {
       await apiFetch('/api/dashboard/issue', {
@@ -1635,11 +1734,9 @@ function ReportIssueCard({ onSubmitted }: { onSubmitted: () => void }) {
     }
   }
 
-  const categoryLabel = ISSUE_CATEGORIES.find(c => c.value === category)?.label
-
   return (
-    <div className="rounded-2xl overflow-hidden relative" style={{ background: '#f8fafc', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid #e2e8f0' }}>
-      <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ background: 'linear-gradient(90deg, #FFB020, #FF6A20)' }} />
+    <div className="rounded-2xl relative" style={{ background: '#f8fafc', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid #e2e8f0' }}>
+      <div className="absolute top-0 left-0 right-0 h-[3px] rounded-t-2xl" style={{ background: 'linear-gradient(90deg, #FFB020, #FF6A20)' }} />
       <div className="flex items-center gap-3 px-5 py-4" style={{ borderBottom: '1px solid #e2e8f0' }}>
         <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
           style={{ background: 'rgba(255,77,0,0.08)', border: '1px solid rgba(255,77,0,0.12)' }}>
@@ -1666,19 +1763,20 @@ function ReportIssueCard({ onSubmitted }: { onSubmitted: () => void }) {
               <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block mb-1.5">Category</label>
               <button type="button" onClick={() => setDropdownOpen(o => !o)} disabled={status === 'sending'}
                 className="w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13px] transition-colors disabled:opacity-50"
-                style={{ background: '#f1f5f9', border: dropdownOpen ? '1px solid rgba(255,77,0,0.4)' : '1px solid #e2e8f0', color: category ? '#334155' : '#94a3b8' }}>
+                style={{ background: '#f1f5f9', border: dropdownOpen ? '1px solid rgba(255,77,0,0.4)' : '1px solid #e2e8f0', color: categoryLabel ? '#334155' : '#94a3b8' }}>
                 <span>{categoryLabel || 'Select a category...'}</span>
                 <ChevronDown className="h-3.5 w-3.5 text-zinc-400" style={{ transform: dropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }} />
               </button>
               <AnimatePresence>
                 {dropdownOpen && (
                   <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
-                    className="absolute z-20 w-full mt-1.5 rounded-xl overflow-hidden shadow-lg"
+                    className="absolute z-20 w-full mt-1.5 max-h-56 overflow-y-auto rounded-xl shadow-lg scrollbar-orange-thin"
                     style={{ background: '#fff', border: '1px solid #e2e8f0' }}>
                     {ISSUE_CATEGORIES.map(c => (
-                      <button key={c.value} type="button" onClick={() => { setCategory(c.value); setDropdownOpen(false) }}
-                        className="w-full text-left px-3.5 py-2.5 text-[13px] transition-colors"
-                        style={{ color: category === c.value ? '#FF6A20' : '#475569', background: category === c.value ? 'rgba(255,77,0,0.06)' : 'transparent' }}>
+                      <button key={c.label} type="button" onClick={() => { setCategoryLabel(c.label); setDropdownOpen(false) }}
+                        className="w-full flex items-center gap-2 text-left px-3.5 py-2.5 text-[13px] transition-colors"
+                        style={{ color: categoryLabel === c.label ? '#FF6A20' : '#475569', background: categoryLabel === c.label ? 'rgba(255,77,0,0.06)' : 'transparent' }}>
+                        <c.icon className="h-3.5 w-3.5 shrink-0 opacity-70" />
                         {c.label}
                       </button>
                     ))}

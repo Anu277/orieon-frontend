@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import {
   Globe, Lock, MessageSquare, Play, Search, Sparkles, Zap, ListVideo, Sliders,
-  AudioLines, Languages, MonitorPlay, Cpu, Bolt,
+  AudioLines
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -45,12 +45,7 @@ const accuracy = [
   { label: 'Small, Translate', value: 72, color: 'bg-blue-400' },
 ]
 
-const fitGuide = [
-  { icon: Globe, text: 'Large English: max accuracy on strong hardware.' },
-  { icon: Languages, text: 'Large Translate: multilingual coverage first.' },
-  { icon: Cpu, text: 'Small English: fast, CPU-friendly daily use.' },
-  { icon: MonitorPlay, text: 'Small Translate: lighter systems, balanced speed.' },
-]
+
 
 export default function Features() {
   return (
@@ -117,12 +112,6 @@ export default function Features() {
 
           <FeatureCard icon={Sliders} title="Video Filters" description="Adjust brightness, contrast, saturation, sharpness and more in real time. One-click presets, no re-encoding." note="Non-destructive" className="min-h-[280px] lg:col-start-3 lg:row-start-4" />
 
-          {/* <motion.article className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-start-4 lg:row-start-4" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
-            <div className="flex items-center gap-2 text-accent"><CheckCircle2 className="h-5 w-5" /><p className="text-[11px] font-semibold uppercase tracking-[0.14em]">Best fit guide</p></div>
-            <div className="mt-4 space-y-2">
-              {fitGuide.map(({ icon: Icon, text }) => <div key={text} className="flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-[12px] leading-relaxed text-slate-600"><Icon className="h-5 w-5 shrink-0 text-slate-500" />{text}</div>)}
-            </div>
-          </motion.article> */}
         </div>
       </div>
     </section>

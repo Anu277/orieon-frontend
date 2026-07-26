@@ -69,14 +69,14 @@ export default function Features() {
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-          <FeatureCard icon={AudioLines} title="Auto Transcription" description="Drop in a video and subtitles appear in seconds with Whisper AI running entirely on your own hardware. Supports 99 languages out of the box." note="Local-first pipeline" className="min-h-[300px] lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:min-h-[470px]">
+          <FeatureCard icon={AudioLines} title="Auto Transcription" description="Drop in a video and subtitles appear in seconds with Whisper AI running entirely on your own hardware. Supports 99 languages out of the box." note="Local-first pipeline" className="min-h-[420px] pb-24 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:min-h-[470px]">
             <div className="absolute bottom-5 left-6 right-6 flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-[12px] font-medium text-slate-600">
               <Globe className="h-5 w-5 text-slate-500" /> Supports 99 languages out of the box
             </div>
           </FeatureCard>
 
-          <FeatureCard icon={MessageSquare} title="AI Search & Q&A" description="Ask questions naturally and jump straight to the exact moment that answers them." note="Answers with timestamps" className="min-h-[300px] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:min-h-[470px]">
-            <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 text-[11px] text-slate-400 bottom-0 absolute left-0 right-0">
+          <FeatureCard icon={MessageSquare} title="AI Search & Q&A" description="Ask questions naturally and jump straight to the exact moment that answers them." note="Answers with timestamps" className="min-h-[420px] pb-32 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:min-h-[470px] lg:pb-6">
+            <div className="absolute bottom-0 left-0 right-0 overflow-hidden rounded-xl border border-slate-200 text-[11px] text-slate-400">
               <div className="flex items-center justify-between border-b border-slate-100 px-3 py-3">Ask anything about the video... <Search className="h-4 w-4 text-slate-600" /></div>
               <div className="space-y-3 px-3 py-4">
                 <div className="flex items-center gap-3"><span className="text-blue-500">◉</span><span>08:42</span><span className="h-2 flex-1 rounded-full bg-slate-200" /></div>
@@ -85,7 +85,7 @@ export default function Features() {
             </div>
           </FeatureCard>
 
-          <FeatureCard icon={Zap} title="GPU Accelerated" description="CUDA support speeds up heavy jobs while CPU fallback keeps the app usable on every machine." note="CUDA + CPU fallback" className="min-h-[300px] lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:min-h-[470px]">
+          <FeatureCard icon={Zap} title="GPU Accelerated" description="CUDA support speeds up heavy jobs while CPU fallback keeps the app usable on every machine." note="CUDA + CPU fallback" className="min-h-[420px] pb-32 lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:min-h-[470px] lg:pb-7">
             <div className="absolute bottom-7 left-1/2 -translate-x-1/2">
               <div className="relative flex h-32 w-32 items-center justify-center rounded-full border-[12px] border-orange-200 border-t-accent">
                 <Zap className="h-10 w-10 text-accent" strokeWidth={2.5} />

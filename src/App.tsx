@@ -62,6 +62,21 @@ function PageTitle() {
   return null
 }
 
+function PageCanonical() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const url = `https://orieon.in${pathname === '/' ? '/' : pathname}`
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'canonical'
+      document.head.appendChild(link)
+    }
+    link.href = url
+  }, [pathname])
+  return null
+}
+
 // Serving on the dedicated user.orieon.in subdomain -always the dashboard,
 // regardless of path, same Cloudflare Pages deployment as orieon.in.
 const IS_HOSTNAME_USER_SUBDOMAIN = window.location.hostname === 'user.orieon.in'
@@ -127,6 +142,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <PageTitle />
+      <PageCanonical />
       <Layout />
     </BrowserRouter>
   )

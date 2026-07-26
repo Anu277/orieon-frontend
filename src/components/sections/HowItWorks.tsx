@@ -70,8 +70,9 @@ export default function HowItWorks() {
           <p className="mt-3 text-[15px] text-slate-500">Every step runs locally. No cloud, no waiting, no privacy trade-offs.</p>
         </motion.div>
 
-        <motion.div className="mt-10 h-[860px] sm:h-[1000px]" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
-          <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={{ padding: 0.08, maxZoom: 1 }} minZoom={0.55} maxZoom={1} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} panOnDrag={false} zoomOnScroll={false} zoomOnDoubleClick={false} preventScrolling={false} proOptions={{ hideAttribution: true }} />
+        <motion.div className="relative mt-10 h-[860px] sm:h-[1000px]" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
+          <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={{ padding: 0.08, maxZoom: 1 }} minZoom={0.55} maxZoom={1} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} panOnDrag={false} zoomOnScroll={false} zoomOnPinch={false} zoomOnDoubleClick={false} panOnScroll={false} preventScrolling={false} proOptions={{ hideAttribution: true }} />
+          <div className="absolute inset-0 z-10" style={{ touchAction: 'pan-y' }} />
         </motion.div>
       </div>
     </section>

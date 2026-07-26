@@ -1,127 +1,61 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
-  Globe, Lock, MessageSquare, PenTool, Play, Search, Sparkles, Zap, ListVideo, Sliders,
-  AudioLines, Languages, Clock, Captions, Cpu, FileText, Mic,
+  Globe, Lock, MessageSquare, Play, Search, Sparkles, Zap, ListVideo, Sliders,
+  AudioLines, Languages, MonitorPlay, Cpu, Bolt,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-// Soft, blurred icons scattered behind the content — pure decoration, gives the
-// section depth (mirrors the reference layout). Positions are in %.
-// variant 'filled' = soft orange tinted tile (like the big play button in the ref),
-// 'accent' = orange outline, 'muted' = faint slate outline.
-type Floater = {
-  icon: LucideIcon
-  top: string
-  left: string
-  size: number
-  rotate: number
-  variant: 'filled' | 'accent' | 'muted'
-}
-const floaters: Floater[] = [
-  { icon: Play,          top: '7%',  left: '4%',  size: 84, rotate: -10, variant: 'filled' },
-  { icon: AudioLines,    top: '22%', left: '15%', size: 48, rotate: 4,   variant: 'accent' },
-  { icon: MessageSquare, top: '6%',  left: '32%', size: 40, rotate: 6,   variant: 'accent' },
-  { icon: MessageSquare, top: '20%', left: '26%', size: 34, rotate: -4,  variant: 'muted' },
-  { icon: Search,        top: '10%', left: '80%', size: 68, rotate: 8,   variant: 'muted' },
-  { icon: Clock,         top: '26%', left: '70%', size: 34, rotate: -6,  variant: 'muted' },
-  { icon: MessageSquare, top: '16%', left: '92%', size: 54, rotate: 8,   variant: 'filled' },
-  { icon: Globe,         top: '40%', left: '6%',  size: 46, rotate: -4,  variant: 'muted' },
-  { icon: Languages,     top: '48%', left: '14%', size: 40, rotate: 5,   variant: 'accent' },
-  { icon: FileText,      top: '34%', left: '11%', size: 30, rotate: -5,  variant: 'accent' },
-  { icon: Mic,           top: '62%', left: '5%',  size: 40, rotate: 6,   variant: 'muted' },
-  { icon: Cpu,           top: '28%', left: '76%', size: 40, rotate: 4,   variant: 'muted' },
-  { icon: Zap,           top: '30%', left: '95%', size: 36, rotate: -12, variant: 'accent' },
-  { icon: Lock,          top: '44%', left: '90%', size: 72, rotate: 6,   variant: 'filled' },
-  { icon: Captions,      top: '64%', left: '88%', size: 36, rotate: -6,  variant: 'muted' },
-  { icon: Play,          top: '70%', left: '3%',  size: 30, rotate: 8,   variant: 'accent' },
-]
-
-const cards: Array<{
+type FeatureCardProps = {
   icon: LucideIcon
   title: string
   description: string
   note: string
-  span?: 'wide'
-}> = [
-  { icon: PenTool, title: 'Auto Transcription', description: 'Drop in a video and subtitles appear in seconds with Whisper AI running entirely on your own hardware. Supports 99 languages out of the box.', note: 'Local-first pipeline', span: 'wide' },
-  { icon: MessageSquare, title: 'AI Search & Q&A', description: 'Ask questions naturally and jump straight to the exact moment that answers them.', note: 'Answers with timestamps' },
-  { icon: Globe, title: 'Multilingual', description: 'Transcribe in 99 languages and translate into 21 without sending your media to the cloud.', note: '99 + 21 languages' },
-  { icon: Lock, title: 'Offline & Private', description: 'Everything important stays on-device. Your videos and transcripts remain yours, always.', note: 'No cloud handoff' },
-  { icon: Zap, title: 'GPU Accelerated', description: 'CUDA support speeds up heavy jobs while CPU fallback keeps the app usable on every machine.', note: 'CUDA + CPU fallback' },
-  { icon: Play, title: 'Smart Video Player', description: 'Playback, resume history, subtitle controls, favourites, and playlists in one clean workspace.', note: 'Built for real watching', span: 'wide' },
-  { icon: Search, title: 'Summarization', description: 'Pull out key ideas, major topics, and useful moments without scrubbing the full timeline.', note: 'Signal over noise' },
-  { icon: ListVideo, title: 'Playlist & Library', description: 'Organise folders, re-order queues, and pick back up where you left off across sessions.', note: 'Long library friendly' },
-  { icon: Sliders, title: 'Video Filters', description: 'Adjust brightness, contrast, saturation, sharpness and more in real time. One-click presets, no re-encoding.', note: 'Non-destructive' },
+  className?: string
+  children?: React.ReactNode
+}
+
+function FeatureCard({ icon: Icon, title, description, note, className = '', children }: FeatureCardProps) {
+  return (
+    <motion.article
+      className={`relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 ${className}`}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.4 }}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/[0.06] text-accent">
+          <Icon className="h-6 w-6" />
+        </span>
+        <span className="rounded-full border border-accent/15 bg-accent/[0.04] px-3 py-1 text-right text-[10px] font-semibold uppercase tracking-wide text-accent">
+          {note}
+        </span>
+      </div>
+      <h3 className="mt-6 text-xl font-semibold tracking-tight text-slate-900">{title}</h3>
+      <p className="mt-3 max-w-sm text-[14px] leading-7 text-slate-600">{description}</p>
+      {children}
+    </motion.article>
+  )
+}
+
+const accuracy = [
+  { label: 'Large, English', value: 93, color: 'bg-accent' },
+  { label: 'Large, Translate', value: 87, color: 'bg-orange-400' },
+  { label: 'Small, English', value: 85, color: 'bg-blue-500' },
+  { label: 'Small, Translate', value: 72, color: 'bg-blue-400' },
 ]
 
-// Each element inside a card "pops": rises + scales up from slightly small,
-// with a gentle spring so it overshoots a touch — the "item popping out" feel.
-const popItem = {
-  hidden: { opacity: 0, y: 14, scale: 0.9 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: 'spring', stiffness: 420, damping: 26, mass: 0.7 },
-  },
-} as const
+const fitGuide = [
+  { icon: Globe, text: 'Large English: max accuracy on strong hardware.' },
+  { icon: Languages, text: 'Large Translate: multilingual coverage first.' },
+  { icon: Cpu, text: 'Small English: fast, CPU-friendly daily use.' },
+  { icon: MonitorPlay, text: 'Small Translate: lighter systems, balanced speed.' },
+]
 
 export default function Features() {
-  const [hovered, setHovered] = useState<number | null>(null)
-
   return (
-    <section id="features" className="relative overflow-hidden bg-slate-50 py-24">
-      {/* Decorative floating icons — behind everything, non-interactive */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        {floaters.map((f, i) => {
-          const Icon = f.icon
-          const isFilled = f.variant === 'filled'
-          const iconColor =
-            f.variant === 'muted' ? 'text-slate-300' : 'text-accent/40'
-          return (
-            <motion.div
-              key={i}
-              className="absolute"
-              style={{ top: f.top, left: f.left }}
-              initial={{ opacity: 0, scale: 0.6 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: f.rotate }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.15 + i * 0.03 }}
-            >
-              {/* gentle continuous drift */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 6 + (i % 4), repeat: Infinity, ease: 'easeInOut', delay: i * 0.2 }}
-              >
-                {isFilled ? (
-                  // Soft tinted tile like the big play button in the reference
-                  <div
-                    className="flex items-center justify-center rounded-[28%] bg-gradient-to-br from-accent/20 to-accent/[0.06] ring-1 ring-accent/10"
-                    style={{ width: f.size, height: f.size }}
-                  >
-                    <Icon
-                      className="text-accent/50"
-                      style={{ width: f.size * 0.5, height: f.size * 0.5 }}
-                      strokeWidth={1.8}
-                    />
-                  </div>
-                ) : (
-                  <Icon
-                    className={iconColor}
-                    style={{ width: f.size, height: f.size }}
-                    strokeWidth={1.6}
-                  />
-                )}
-              </motion.div>
-            </motion.div>
-          )
-        })}
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Header */}
+    <section id="features" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="mx-auto max-w-2xl text-center"
           initial={{ opacity: 0, y: 16 }}
@@ -129,132 +63,67 @@ export default function Features() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="section-badge">
-            <Sparkles className="h-3.5 w-3.5" />
-            Capabilities
-          </span>
+          <span className="section-badge inline-flex gap-1.5"><Sparkles className="h-3.5 w-3.5" /> Capabilities</span>
           <h2 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
             Everything you need.<br />
             <span className="text-slate-400">Nothing you don't.</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-500">
-            Orieon is shaped around the real workflow: understand the video quickly,
-            search it deeply, and keep the entire process private on your machine.
+            Orieon is shaped around the real workflow: understand the video quickly, search it deeply, and keep the entire process private on your machine.
           </p>
         </motion.div>
 
-        {/* Bento grid — boxed cards; each card's contents pop in individually on scroll */}
-        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card, i) => {
-            const Icon = card.icon
-            const isHovered = hovered === i
-            return (
-              <motion.div
-                key={card.title}
-                className={`group relative rounded-2xl border bg-white p-6 transition-all duration-200 cursor-default ${
-                  card.span === 'wide' ? 'sm:col-span-2 lg:col-span-2' : ''
-                } ${isHovered ? 'border-accent/30 shadow-md shadow-accent/5' : 'border-slate-200 shadow-sm'}`}
-                onMouseEnter={() => setHovered(i)}
-                onMouseLeave={() => setHovered(null)}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: '-40px' }}
-                variants={{
-                  hidden: {},
-                  // Each card unfolds its children in sequence; cards themselves
-                  // are staggered by their grid index so the whole section cascades.
-                  show: { transition: { staggerChildren: 0.06, delayChildren: i * 0.05 } },
-                }}
-              >
-                {/* Icon — springs up first */}
-                <motion.div
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/20 bg-accent/10"
-                  variants={popItem}
-                >
-                  <Icon className="h-5 w-5 text-accent" />
-                </motion.div>
+        <div className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+          <FeatureCard icon={AudioLines} title="Auto Transcription" description="Drop in a video and subtitles appear in seconds with Whisper AI running entirely on your own hardware. Supports 99 languages out of the box." note="Local-first pipeline" className="min-h-[300px] lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:min-h-[470px]">
+            <div className="absolute bottom-5 left-6 right-6 flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-[12px] font-medium text-slate-600">
+              <Globe className="h-5 w-5 text-slate-500" /> Supports 99 languages out of the box
+            </div>
+          </FeatureCard>
 
-                {/* Note badge — pops in top-right */}
-                <motion.span
-                  className={`absolute right-4 top-4 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide transition-colors duration-200 ${
-                    isHovered ? 'bg-accent/10 text-accent' : 'bg-slate-100 text-slate-400'
-                  }`}
-                  variants={popItem}
-                >
-                  {card.note}
-                </motion.span>
+          <FeatureCard icon={MessageSquare} title="AI Search & Q&A" description="Ask questions naturally and jump straight to the exact moment that answers them." note="Answers with timestamps" className="min-h-[300px] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:min-h-[470px]">
+            <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 text-[11px] text-slate-400 bottom-0 absolute left-0 right-0">
+              <div className="flex items-center justify-between border-b border-slate-100 px-3 py-3">Ask anything about the video... <Search className="h-4 w-4 text-slate-600" /></div>
+              <div className="space-y-3 px-3 py-4">
+                <div className="flex items-center gap-3"><span className="text-blue-500">◉</span><span>08:42</span><span className="h-2 flex-1 rounded-full bg-slate-200" /></div>
+                <div className="flex items-center gap-3"><span className="text-blue-500">◉</span><span>15:36</span><span className="h-2 flex-1 rounded-full bg-slate-200" /></div>
+              </div>
+            </div>
+          </FeatureCard>
 
-                {/* Title */}
-                <motion.h3 className="mt-4 text-[15px] font-semibold text-slate-900" variants={popItem}>
-                  {card.title}
-                </motion.h3>
+          <FeatureCard icon={Zap} title="GPU Accelerated" description="CUDA support speeds up heavy jobs while CPU fallback keeps the app usable on every machine." note="CUDA + CPU fallback" className="min-h-[300px] lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:min-h-[470px]">
+            <div className="absolute bottom-7 left-1/2 -translate-x-1/2">
+              <div className="relative flex h-32 w-32 items-center justify-center rounded-full border-[12px] border-orange-200 border-t-accent">
+                <Zap className="h-10 w-10 text-accent" strokeWidth={2.5} />
+              </div>
+            </div>
+          </FeatureCard>
 
-                {/* Description */}
-                <motion.p className="mt-2 text-[13px] leading-relaxed text-slate-500" variants={popItem}>
-                  {card.description}
-                </motion.p>
-              </motion.div>
-            )
-          })}
+          <FeatureCard icon={Search} title="Summarization" description="Pull out key ideas, major topics, and useful moments without scrubbing the full timeline." note="Signal over noise" className="min-h-[230px] lg:col-start-4 lg:row-start-1" />
+          <FeatureCard icon={Lock} title="Offline & Private" description="Everything important stays on-device. Your videos and transcripts remain yours, always." note="No cloud handoff" className="min-h-[230px] lg:col-start-4 lg:row-start-2" />
+
+          <FeatureCard icon={Globe} title="Multilingual" description="Transcribe in 99 languages and translate into 21 without sending your media to the cloud." note="99+ languages" className="min-h-[240px] lg:col-start-1 lg:row-start-3" />
+          <FeatureCard icon={Play} title="Smart Video Player" description="Playback, resume history, subtitle controls, favourites, and playlists in one clean workspace." note="Built for real watching" className="min-h-[240px] lg:col-start-2 lg:col-span-2 lg:row-start-3">
+            {/* <div className="absolute bottom-5 right-6 h-24 w-48 rounded-lg border border-slate-200 bg-slate-50/60" /> */}
+          </FeatureCard>
+          <FeatureCard icon={ListVideo} title="Playlist & Library" description="Organise folders, re-order queues, and pick back up where you left off across sessions." note="Long library friendly" className="min-h-[240px] lg:col-start-4 lg:row-start-3" />
+
+          <motion.article className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-start-1 lg:col-span-2 lg:row-start-4" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Performance snapshot</p>
+            <h3 className="mt-2 text-xl font-semibold text-slate-900">Accuracy that stays practical.</h3>
+            <div className="mt-6 space-y-4">
+              {accuracy.map((item) => <div key={item.label} className="flex items-center gap-3"><span className="w-28 shrink-0 text-[12px] text-slate-600">{item.label}</span><div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"><div className={`h-full rounded-full ${item.color}`} style={{ width: `${item.value}%` }} /></div><span className="w-9 text-right text-[12px] font-semibold text-slate-700">{item.value}%</span></div>)}
+            </div>
+          </motion.article>
+
+          <FeatureCard icon={Sliders} title="Video Filters" description="Adjust brightness, contrast, saturation, sharpness and more in real time. One-click presets, no re-encoding." note="Non-destructive" className="min-h-[280px] lg:col-start-3 lg:row-start-4" />
+
+          {/* <motion.article className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-start-4 lg:row-start-4" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }}>
+            <div className="flex items-center gap-2 text-accent"><CheckCircle2 className="h-5 w-5" /><p className="text-[11px] font-semibold uppercase tracking-[0.14em]">Best fit guide</p></div>
+            <div className="mt-4 space-y-2">
+              {fitGuide.map(({ icon: Icon, text }) => <div key={text} className="flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-[12px] leading-relaxed text-slate-600"><Icon className="h-5 w-5 shrink-0 text-slate-500" />{text}</div>)}
+            </div>
+          </motion.article> */}
         </div>
-
-        {/* Accuracy card */}
-        <motion.div
-          className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-        >
-          <div className="flex flex-col gap-6 md:flex-row md:items-start">
-            <div className="flex-1">
-              <p className="section-label mb-2">Performance Snapshot</p>
-              <h3 className="text-xl font-semibold text-slate-900">Accuracy that stays practical.</h3>
-              <div className="mt-5 space-y-3">
-                {[
-                  { label: 'Large, English', value: 93, color: '#FF5A1F' },
-                  { label: 'Large, Translate', value: 87, color: '#FF7A40' },
-                  { label: 'Small, English', value: 85, color: '#7A9BFF' },
-                  { label: 'Small, Translate', value: 72, color: '#5C8EFF' },
-                ].map((bar, idx) => (
-                  <div key={bar.label} className="flex items-center gap-3">
-                    <span className="w-36 shrink-0 text-[12px] text-slate-500">{bar.label}</span>
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
-                      <motion.div
-                        className="h-full rounded-full"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${bar.value}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, delay: idx * 0.08 }}
-                        style={{ background: bar.color }}
-                      />
-                    </div>
-                    <span className="w-10 shrink-0 text-right text-[12px] font-semibold" style={{ color: bar.color }}>{bar.value}%</span>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-4 text-[10px] text-slate-300">Benchmarks based on internal testing. Final accuracy depends on audio quality.</p>
-            </div>
-
-            <div className="h-px bg-slate-100 md:h-auto md:w-px" />
-
-            <div className="md:w-56">
-              <p className="section-label mb-3">Best fit guide</p>
-              <div className="space-y-2">
-                {[
-                  'Large English: max accuracy on strong hardware.',
-                  'Large Translate: multilingual coverage first.',
-                  'Small English: fast, CPU-friendly daily use.',
-                  'Small Translate: lighter systems, broad access.',
-                ].map(text => (
-                  <div key={text} className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
-                    {text}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   )

@@ -6,7 +6,8 @@ export default function Demo() {
   const navigate = useNavigate()
 
   return (
-    <section className="relative overflow-hidden bg-accent py-24">
+    <section className="bg-white py-16 sm:py-20">
+      <div className="relative mx-auto max-w-7xl overflow-hidden  bg-accent px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
       {/* Background pattern */}
       <div
         className="pointer-events-none absolute inset-0 opacity-10"
@@ -17,7 +18,7 @@ export default function Demo() {
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-accent/10 to-black/20" />
 
-      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-4xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,9 +60,10 @@ export default function Demo() {
             <span className="flex items-center gap-1.5">
               <Command className="h-3.5 w-3.5" /> macOS (coming soon)
             </span>
-            <span>Free to start · Pro trial included · Works offline after setup</span>
+            <span>Free to start Â· Pro trial included Â· Works offline after setup</span>
           </div>
         </motion.div>
+      </div>
       </div>
     </section>
   )

@@ -81,7 +81,7 @@ export default function Testimonials() {
   if (!loading && reviews.length === 0) return null
 
   return (
-    <section className="bg-slate-50 py-24">
+    <section className="py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <div className="text-center mb-12">

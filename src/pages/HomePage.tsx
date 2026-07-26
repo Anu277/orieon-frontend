@@ -10,10 +10,9 @@ import GlobalPresence from '../components/sections/GlobalPresence'
 import Pricing from '../components/sections/Pricing'
 import Demo from '../components/sections/Demo'
 import Testimonials from '../components/sections/Testimonials'
-import Contact from '../components/sections/Contact'
 
 function Divider() {
-  return <div className="mx-auto max-w-7xl px-6"><div className="h-px bg-slate-100" /></div>
+  return <div className="mx-auto max-w-7xl px-6"><div className="h-px bg-orange-400 rounded-full" /></div>
 }
 
 function Reveal({ children, id }: { children: React.ReactNode; id: string }) {
@@ -51,8 +50,6 @@ export default function HomePage() {
       {/* 3. How does it work */}
       <Reveal id="how-it-works"><HowItWorks /></Reveal>
       <Divider />
-      {/* 4. See it in action */}
-      <Reveal id="demo"><Demo /></Reveal>
       {/* 5. Language coverage */}
       <Divider />
       <Reveal id="languages"><Languages /></Reveal>
@@ -65,8 +62,8 @@ export default function HomePage() {
       {/* 8. Buy decision */}
       <Reveal id="pricing"><Pricing /></Reveal>
       <Divider />
-      {/* 9. Get in touch */}
-      <Reveal id="contact"><Contact /></Reveal>
+      {/* 9. See it in action */}
+      <Reveal id="demo"><Demo /></Reveal>
     </div>
   )
 }

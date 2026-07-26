@@ -57,7 +57,7 @@ export default function Pricing() {
   const hasTrial = (geo?.free_trial_days ?? 0) > 0
 
   return (
-    <section id="pricing" className="bg-slate-50 py-24">
+    <section id="pricing" className="py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
         <motion.div

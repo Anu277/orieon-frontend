@@ -15,8 +15,10 @@ export const Route = createFileRoute("/faq")({
       { property: "og:title", content: "Orieon FAQ" },
       { property: "og:description", content: "Hardware, accuracy, formats and privacy questions answered." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/faq" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/faq" }],
   }),
   component: FaqPage,
 });

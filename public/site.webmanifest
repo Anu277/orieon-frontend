@@ -1,0 +1,23 @@
+{
+  "name": "Orieon · Offline AI Video Player",
+  "short_name": "Orieon",
+  "description": "A private, on-device AI video player for transcription, translation, search and summaries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

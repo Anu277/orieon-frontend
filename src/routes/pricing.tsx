@@ -21,8 +21,10 @@ export const Route = createFileRoute("/pricing")({
         content: "Free playback with optional Premium AI features. Current pricing is shown during signup.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/pricing" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/pricing" }],
   }),
   component: PricingPage,
 });

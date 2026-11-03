@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, LegalSection as S } from "@/components/site/LegalPage";
-export const Route=createFileRoute("/eula")({component:Eula});
+export const Route=createFileRoute("/eula")({
+  head:()=>({meta:[
+    {title:"End User Licence Agreement · Orieon"},
+    {name:"description",content:"The licence terms that apply when installing and using the Orieon desktop application."},
+    {property:"og:title",content:"Orieon End User Licence Agreement"},
+    {property:"og:description",content:"The licence granted when you install and use the Orieon desktop application."},
+    {property:"og:type",content:"website"},
+    {property:"og:url",content:"https://orieon.in/eula"},
+    {name:"twitter:card",content:"summary_large_image"},
+  ],links:[{rel:"canonical",href:"https://orieon.in/eula"}]}),component:Eula});
 function Eula(){return <LegalPage title="EULA" updated="End User Licence Agreement · 3 November 2026" intro="The licence granted when you install and use the Orieon desktop application.">
   <S title="Licence grant"><p>You receive a limited, non-exclusive, non-transferable, revocable right to install and use Orieon on up to five devices you own or control for personal, educational, and commercial video work.</p></S>
   <S title="Restrictions"><p>You may not sell, rent, distribute, decompile, reverse engineer, extract proprietary code, tamper with validation, create cracked builds, or share activation codes and account credentials.</p></S>

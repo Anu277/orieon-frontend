@@ -15,6 +15,40 @@ import { LegalNotice } from "@/components/site/LegalNotice";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://orieon.in/#website",
+      url: "https://orieon.in/",
+      name: "Orieon",
+      description: "A private, on-device AI video player for transcription, translation, search and summaries.",
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://orieon.in/#software",
+      name: "Orieon",
+      url: "https://orieon.in/",
+      image: "https://orieon.in/og-image.png",
+      applicationCategory: "MultimediaApplication",
+      operatingSystem: "Windows 10, Windows 11",
+      description: "A desktop video player that processes transcription, translation, AI search and summaries on the user's device.",
+      author: {
+        "@type": "Person",
+        name: "Anurag Bheemani",
+      },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "INR",
+        description: "Core video playback is free; optional Premium AI features are priced separately.",
+      },
+    },
+  ],
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -86,14 +120,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Transcribe, translate, search and summarise any video entirely on your own device with local AI.",
       },
-      { name: "author", content: "Orieon" },
+      { name: "author", content: "Anurag Bheemani" },
+      { name: "creator", content: "Anurag Bheemani" },
       { property: "og:title", content: "Orieon · Offline AI Video Player" },
       {
         property: "og:description",
         content: "Local AI transcription, translation and search. Nothing leaves your device.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Orieon" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: "https://orieon.in/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Orieon private on-device AI video player" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://orieon.in/og-image.png" },
+      { name: "twitter:image:alt", content: "Orieon private on-device AI video player" },
     ],
     links: [
       {
@@ -109,6 +152,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -122,6 +166,10 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body>
         {children}

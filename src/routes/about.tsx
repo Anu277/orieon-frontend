@@ -23,8 +23,10 @@ export const Route = createFileRoute("/about")({
           "Two years, three rewrites, one rule: your footage never leaves the machine.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/about" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/about" }],
   }),
   component: AboutPage,
 });

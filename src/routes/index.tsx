@@ -31,8 +31,10 @@ export const Route = createFileRoute("/")({
           "Transcribe, translate, search and summarise media locally. Media is not uploaded for AI processing.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/" }],
   }),
   component: Home,
 });

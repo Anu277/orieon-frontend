@@ -20,8 +20,10 @@ export const Route = createFileRoute("/features")({
         content: "Everything the offline player does: transcribe, translate, search, summarise.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/features" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/features" }],
   }),
   component: FeaturesPage,
 });

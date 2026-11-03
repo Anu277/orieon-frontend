@@ -21,8 +21,10 @@ export const Route = createFileRoute("/download")({
         content: "Windows beta testing is in progress. macOS and Linux builds are also in development.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/download" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/download" }],
   }),
   component: DownloadPage,
 });

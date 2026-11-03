@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, LegalSection as S } from "@/components/site/LegalPage";
-export const Route=createFileRoute("/terms")({component:Terms});
+export const Route=createFileRoute("/terms")({
+  head:()=>({meta:[
+    {title:"Terms of Service · Orieon"},
+    {name:"description",content:"Terms governing Orieon accounts, plans, licences, device limits and acceptable use."},
+    {property:"og:title",content:"Orieon Terms of Service"},
+    {property:"og:description",content:"Terms governing accounts, plans, licences and acceptable use of Orieon."},
+    {property:"og:type",content:"website"},
+    {property:"og:url",content:"https://orieon.in/terms"},
+    {name:"twitter:card",content:"summary_large_image"},
+  ],links:[{rel:"canonical",href:"https://orieon.in/terms"}]}),component:Terms});
 function Terms(){return <LegalPage title="Terms of service" updated="Last updated · 3 November 2026" intro="The terms governing accounts, plans, licences, and acceptable use of Orieon.">
   <S title="Acceptance and accounts"><p>Creating an account and accepting these terms forms an agreement with Anurag Bheemani, operating Orieon. Keep credentials secure, provide accurate information, and remain responsible for activity under your account.</p></S>
   <S title="Plans, trials, and licences"><p>The free tier includes core playback. Paid plans unlock AI features. Trial duration and regional pricing are shown at signup. Licences and activation codes are tied to an account and may not be transferred, shared, or resold.</p></S>

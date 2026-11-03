@@ -24,8 +24,10 @@ export const Route = createFileRoute("/languages")({
         content: "99 languages in, 21 translation targets out, all processed on device.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/languages" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/languages" }],
   }),
   component: LanguagesPage,
 });

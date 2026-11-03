@@ -14,8 +14,10 @@ export const Route = createFileRoute("/how-it-works")({
       { property: "og:title", content: "How Orieon works" },
       { property: "og:description", content: "The local pipeline, stage by stage." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/how-it-works" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://orieon.in/how-it-works" }],
   }),
   component: HowPage,
 });

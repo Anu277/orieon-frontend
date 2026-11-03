@@ -4,7 +4,21 @@ import { Mail, Send } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { apiRequest } from "@/lib/api";
 
-export const Route = createFileRoute("/contact")({ component: ContactPage });
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact Orieon · Support, Feedback and Licensing" },
+      { name: "description", content: "Contact Anurag directly for Orieon support, feedback, licensing questions or product enquiries." },
+      { property: "og:title", content: "Contact Orieon" },
+      { property: "og:description", content: "Support, feedback and licensing questions go directly to Orieon’s solo developer." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://orieon.in/contact" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://orieon.in/contact" }],
+  }),
+  component: ContactPage,
+});
 
 function ContactPage() {
   const [form, setForm] = useState({ name:"", email:"", message:"" });

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Apple, ArrowLeft, Check, Download, HardDrive, Monitor, Terminal, Bell, X, Users, ShieldOff, AlertTriangle } from "lucide-react";
+import { Apple, ArrowLeft, Check, Download, HardDrive, Monitor, Terminal, Bell, X, Users, ShieldOff, AlertTriangle, Lock } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { Reveal } from "@/components/site/Reveal";
 import { useState } from "react";
@@ -128,6 +128,9 @@ function DownloadPage() {
                 <div className="mt-10 flex flex-col gap-3 border-t border-border pt-8">
                   {b.ready ? (
                     <>
+                      {/* Public downloads are hidden while the build is limited to beta testers.
+                          To reopen them, restore these two buttons; confirmDownload() and the
+                          rules modal below are still wired to the backend.
                       <button onClick={() => setPendingDownload("vulkan")} disabled={loading!==null} className="group/btn inline-flex w-fit items-center gap-3 whitespace-nowrap bg-primary px-8 py-4 text-sm uppercase tracking-[0.16em] text-primary-foreground transition-all duration-300 hover:shadow-[0_0_40px_-8px_var(--primary)] disabled:opacity-50">
                         <Download aria-hidden="true" className="h-4 w-4 shrink-0" />
                         Beta testing · Vulkan build
@@ -136,6 +139,21 @@ function DownloadPage() {
                         <Download aria-hidden="true" className="h-4 w-4 shrink-0" />
                         Beta testing · CUDA build
                       </button>
+                      */}
+                      <div className="flex items-start gap-4 border border-primary/30 bg-primary/[0.06] p-5">
+                        <Lock aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                        <div>
+                          <p className="text-[15px] font-medium text-foreground">Beta testers only</p>
+                          <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">
+                            The Windows build is currently available to beta testers only, not to
+                            everyone yet. Want to join the beta?{" "}
+                            <Link to="/contact" className="text-primary underline-offset-4 hover:underline">
+                              Get in touch
+                            </Link>
+                            .
+                          </p>
+                        </div>
+                      </div>
                     </>
                   ) : (
                     <button

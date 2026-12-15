@@ -8,7 +8,7 @@ const nav = [
   { label: "How it works", to: "/how-it-works" },
   { label: "Languages", to: "/languages" },
   { label: "Pricing", to: "/pricing" },
-  { label: "About", to: "/about" },
+  // { label: "About", to: "/about" }, // hidden for now; the /about page still exists
   { label: "FAQ", to: "/faq" },
 ] as const;
 

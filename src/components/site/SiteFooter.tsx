@@ -13,7 +13,7 @@ const columns = [
   {
     title: "Company",
     links: [
-      { label: "About", to: "/about" },
+      // { label: "About", to: "/about" }, // hidden for now; the /about page still exists
       { label: "FAQ", to: "/faq" },
       { label: "Contact", to: "/contact" },
       { label: "Download", to: "/download" },
